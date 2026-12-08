@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mihaela Muresan Portfolio</title>
+<meta name="claude:search" content="A personal portfolio website for a Salesforce Solution Architect. Visitors scroll through a career timeline drawn to true time scale, case studies, certifications and a contact section. Clean editorial look with an ultramarine header band and serif headings, like a résumé site or professional portfolio.">
+<meta name="referrer" content="no-referrer">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Spectral:wght@500;600&display=swap">
+<style>
+/* VOICE  professional occasion: calm, confident, precise
+   IDEA   an architect's portfolio: a release-notes style record of orgs built and scaled
+   PICTURE a career Gantt at true time scale, 2015 to today, with the Eigensonne growth called out
+   COLOUR white ground, ink #14110f, ultramarine #1d2bd8 header band and bars, cool grey; night #0d0e18
+   TYPE   Spectral 500 for headings, Inter for text
+   LAYOUT name and summary across the top of the blue band, Gantt full width beneath; sections below in two columns, stacking under 600px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf3);--mute:light-dark(#5c6170,#a3a7b8);--line:light-dark(#e3e5ec,#262838);--ultra:#1d2bd8;--band:light-dark(#1d2bd8,#141a7a);--soft:light-dark(#eef0fd,#171a33);--accent:light-dark(#1d2bd8,#8f99ff)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:500;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(40px,6vw,64px)}
+h2{font-size:clamp(30px,3.6vw,42px);margin-bottom:24px}
+h3{font-size:22px;font-weight:600}
+p{margin:0 0 12px}
+a{color:var(--accent)}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:var(--band);color:#fff;padding:10px max(5vw,16px)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center}
+nav b{font-family:Spectral,Georgia,serif;font-size:20px;font-weight:600;margin-right:auto}
+nav a{color:#fff;text-decoration:none;font-size:15px;opacity:.9;padding:8px 0}
+nav a:hover,nav a:focus-visible{opacity:1;text-decoration:underline}
+.hero{background:var(--band);color:#fff;padding-top:clamp(24px,4vw,56px)}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.hero .role{font-size:19px;margin:12px 0 0;opacity:.95}
+.hero .loc{font-size:15px;margin:4px 0 0;opacity:.8}
+.hero .sum{font-size:17px;max-width:60ch;margin:0}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:12px;margin-top:32px}
+.facts div{border-top:1px solid rgba(255,255,255,.35);padding-top:10px}
+.facts b{display:block;font-family:Spectral,Georgia,serif;font-size:clamp(30px,3.4vw,40px);font-weight:500;line-height:1}
+.facts span{font-size:14px;opacity:.85}
+.gantt{margin-top:40px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:20px clamp(12px,2vw,24px) 14px}
+.gantt h3{font-size:18px;margin-bottom:14px}
+.g-row{display:grid;grid-template-columns:11em minmax(0,1fr);gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.g-row .who{font-size:14px;line-height:1.3}
+.g-row .who small{display:block;opacity:.75;font-size:13px}
+.track{position:relative;height:30px}
+.bar{position:absolute;top:3px;height:24px;border-radius:4px;background:#fff;color:var(--ultra);font-size:13px;font-weight:600;display:flex;align-items:center;padding:0 8px;white-space:nowrap;overflow:visible}
+.bar.gap{background:repeating-linear-gradient(135deg,rgba(255,255,255,.35) 0 4px,transparent 4px 8px);color:#fff}
+.bar .lab{position:absolute;left:calc(100% + 8px);color:#fff;font-weight:500}
+.axis{position:relative;height:22px;margin-left:calc(11em + 12px);font-size:13px;opacity:.8}
+.axis span{position:absolute;transform:translateX(-50%)}
+.tick{position:absolute;top:0;bottom:0;width:1px;background:rgba(255,255,255,.12)}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+.hero .note{color:#fff;opacity:.8}
+.draft{display:inline-block;font-size:13px;background:var(--soft);color:var(--accent);border-radius:4px;padding:1px 8px;margin-left:6px;vertical-align:middle;font-family:Inter,sans-serif;font-weight:500;letter-spacing:0}
+.hero .draft{background:rgba(255,255,255,.16);color:#fff}
+.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.case{border:1px solid var(--line);border-radius:10px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.case .meta{font-size:14px;color:var(--mute)}
+.case ul{margin:0;padding-left:20px}
+.case li{margin-bottom:4px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+.tags span{font-size:13px;background:var(--soft);color:var(--accent);padding:3px 10px;border-radius:999px}
+.slot{border:1.5px dashed var(--line);border-radius:8px;padding:16px;font-size:14px;color:var(--mute);display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;align-items:center}
+.slot svg{width:56px;height:42px}
+.case.wide{grid-column:1/-1}
+.embed{position:relative;aspect-ratio:16/9;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--soft)}
+.embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.big{font-family:Spectral,Georgia,serif;font-size:44px;line-height:1;color:var(--accent)}
+.alt{background:var(--soft)}
+.xp{display:grid;grid-template-columns:12em minmax(0,1fr);gap:8px 32px;padding:20px 0;border-top:1px solid var(--line)}
+.xp .when{color:var(--mute);font-size:15px;font-variant-numeric:tabular-nums}
+.xp h3{margin-bottom:4px}
+.xp .co{color:var(--mute);margin-bottom:8px}
+.xp ul{margin:0;padding-left:20px}
+.early{font-size:15px;color:var(--mute);border-top:1px solid var(--line);padding-top:16px}
+.certs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px;align-items:start}
+.cert-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:28px 32px}
+.cgroup h3{font-size:19px;padding-bottom:8px;border-bottom:2px solid var(--accent);margin-bottom:6px}
+.cgroup ul{list-style:none;margin:0;padding:0}
+.cgroup li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}
+.cgroup li span:last-child{color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.cgroup li.next span:first-child{color:var(--mute)}
+.cert{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:14px 16px;font-size:15px;display:flex;gap:12px;align-items:center}
+.cert svg{flex:none;width:26px;height:26px}
+.cert.todo{border-style:dashed;color:var(--mute)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
+.two ul{padding-left:20px;margin:0}
+.contact{background:var(--band);color:#fff}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;background:#fff;color:var(--ultra);font-weight:600;text-decoration:none;border:2px solid #fff}
+.btn.ghost{background:transparent;color:#fff}
+.btn:focus-visible,nav a:focus-visible{outline:3px solid #ffd84a;outline-offset:2px}
+footer{font-size:14px;color:var(--mute);padding:24px max(5vw,16px)}
+@media(prefers-reduced-motion:no-preference){.bar{animation:grow .9s ease-out both;transform-origin:left}@keyframes grow{from{transform:scaleX(0)}}html{scroll-behavior:smooth}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:860px){.hero .top,.certs,.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.cases,.two{grid-template-columns:minmax(0,1fr)}.xp{grid-template-columns:minmax(0,1fr)}.g-row{grid-template-columns:minmax(0,1fr);gap:4px}.axis{margin-left:0}nav .links{display:none}.bar .lab{display:none}}
+</style>
+</head>
+<body>
+<nav aria-label="Main"><div class="wrap"><b>Mihaela Muresan</b><span class="links" style="display:flex;flex-wrap:wrap;gap:6px 22px"><a href="#work">Case studies</a><a href="#experience">Experience</a><a href="#certifications">Certifications</a><a href="#contact">Contact</a></span></div></nav>
+
+<header class="hero band">
+ <div class="wrap">
+  <div class="top">
+   <div>
+    <h1>Mihaela Muresan</h1>
+    <p class="role">Salesforce Solution Architect · 17x Salesforce certified</p>
+    <p class="loc">Florence, Italy · relocating to Formby, UK in February 2027</p>
+   </div>
+   <p class="sum">Ten years designing and scaling Salesforce orgs for fast-growing companies across Europe and the US: from a 500-user Sales Cloud rollout over seven territories to growing a 450-user org end to end and leading a team of eleven. <span class="draft">Draft summary</span></p>
+  </div>
+  <div class="facts">
+   <div><b>10+</b><span>years on Salesforce</span></div>
+   <div><b>50 → 450</b><span>users in the Eigensonne org</span></div>
+   <div><b>11</b><span>admins and developers led</span></div>
+   <div><b>17</b><span>active Salesforce certifications, plus 2 architect credentials</span></div>
+  </div>
+  <div class="gantt" aria-label="Career timeline">
+   <h3>Career on Salesforce, to time scale</h3>
+   <div id="gantt"></div>
+   <div class="axis" id="axis"></div>
+   <p class="note">Hatched: maternity leave, March to July 2025. Back at work after five months.</p>
+  </div>
+ </div>
+</header>
+
+<main>
+<section class="band" id="work">
+ <div class="wrap">
+  <h2>Case studies</h2>
+  <div class="cases">
+   <article class="case">
+    <div class="big">17 meeting types</div>
+    <h3>AI meeting-intelligence platform, built with Claude Code</h3>
+    <div class="meta">Candybox CRM Solutions · sole developer · May to July 2026 · live internally, customer rollout planned</div>
+    <ul>
+     <li>Turns Google Meet and Fathom recordings into short Slack summaries with decisions, risks, action items and owners, and @-mentions the people responsible.</li>
+     <li>Config-driven: 17 meeting-type prompts on Gemini, from discovery calls to QBRs, with Slack routing per customer, so a new client needs config rather than code.</li>
+     <li>Production-ready: no duplicate posts, rate-limit backoff, length control on AI output, dry runs and reprocessing tools.</li>
+     <li>Shipped with onboarding, UAT and runbook docs and a 14-story rollout plan. About 4,700 lines of code over 19 pull requests, with Claude Code writing the code while I owned the design, prompts and rollout.</li>
+    </ul>
+    <div class="tags"><span>Claude Code</span><span>Gemini</span><span>Prompt design</span><span>Google Apps Script</span><span>Slack API</span><span>OAuth / JWT</span></div>
+   </article>
+   <article class="case">
+    <h3>Guided needs analysis for a telecoms customer portal</h3>
+    <div class="meta">Telecoms provider · Freelance · 2026</div>
+    <ul>
+     <li>Redesigned an Experience Cloud flow that walks customers through their current call plans, SIM cards and tariffs before sales gets involved.</li>
+     <li>Gives the sales team what they need to recommend a better plan on the first call. Built with Claude Code as a delivery partner.</li>
+    </ul>
+    <div class="slot"><svg viewBox="0 0 56 42" aria-hidden="true"><rect x="1" y="1" width="54" height="40" rx="4" fill="none" stroke="currentColor"/><path d="M8 12h40M8 20h28M8 28h34" stroke="currentColor"/><rect x="36" y="31" width="14" height="6" rx="2" fill="currentColor" opacity=".5"/></svg><span>Space for a click-through of every screen, with the client's name and logos blurred.</span></div>
+    <div class="tags"><span>Experience Cloud</span><span>Screen Flow</span><span>Guided selling</span></div>
+   </article>
+   <article class="case">
+    <div class="big">50 → 450</div>
+    <h3>Scaling a company-wide Salesforce org</h3>
+    <div class="meta">Eigensonne, solar energy · Solution Architect · 2019 to 2024</div>
+    <ul>
+     <li>Grew the org from 50 to 450 users, covering every customer-facing team from Marketing to Service and Finance.</li>
+     <li>Built and led a team of 9 admins and 2 developers.</li>
+     <li>Delivered Sales Cloud, Service Cloud, Account Engagement (Pardot), customer and partner portals and Field Service.</li>
+     <li>Integrated Salesforce with Dynamics 365, Heroku and internal tools, working with product managers on the company's tech roadmap.</li>
+    </ul>
+    <div class="slot"><svg viewBox="0 0 56 42" aria-hidden="true"><rect x="1" y="1" width="54" height="40" rx="4" fill="none" stroke="currentColor"/><circle cx="16" cy="14" r="4" fill="currentColor" opacity=".5"/><path d="M4 36l14-12 10 8 8-6 16 10" fill="none" stroke="currentColor"/></svg><span>Space for an architecture diagram or org overview, once you upload one.</span></div>
+    <div class="tags"><span>Sales Cloud</span><span>Service Cloud</span><span>Experience Cloud</span><span>Field Service</span><span>Integrations</span><span>Team leadership</span></div>
+   </article>
+   <article class="case wide">
+    <h3>Customer community for a solar energy company</h3>
+    <div class="meta">Eigensonne · Solution Architect · demo board with walkthrough videos</div>
+    <p>A B2C Experience Cloud community where solar customers follow their installation, manage their contract and get support, all built on the company's Salesforce org. The board below walks through it screen by screen.</p>
+    <div class="embed"><iframe src="https://miro.com/app/live-embed/uXjVNofkIdk=/?embedMode=view_only_without_ui&amp;moveToViewport=-15029,-31006,133924,108331&amp;embedId=534033685552" title="Customer community deep dive, Miro board" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen" allowfullscreen></iframe></div>
+    <p class="note">If the board doesn't load, <a href="https://miro.com/app/board/uXjVNofkIdk=/" rel="noopener noreferrer">open it in Miro</a>.</p>
+    <div class="tags"><span>Experience Cloud</span><span>Customer portal</span><span>B2C</span></div>
+   </article>
+   <article class="case">
+    <h3>Customer portal that shortened the sales cycle</h3>
+    <div class="meta">German SaaS company · Freelance · 2024 to 2025</div>
+    <ul>
+     <li>Designed and built a customer portal that digitised and standardised the early sales process.</li>
+     <li>Reduced average time to close. <span class="draft">Add the % if you have it</span></li>
+    </ul>
+    <div class="slot"><svg viewBox="0 0 56 42" aria-hidden="true"><rect x="1" y="1" width="54" height="40" rx="4" fill="none" stroke="currentColor"/><path d="M1 10h54M8 18h20M8 24h30M8 30h14" stroke="currentColor"/></svg><span>Space for portal screenshots, with client details blurred.</span></div>
+    <div class="tags"><span>Experience Cloud</span><span>Sales process</span></div>
+   </article>
+   <article class="case">
+    <h3>Faster CPQ quoting through automation refactoring</h3>
+    <div class="meta">US contracting software company · Freelance · 2024 to 2025</div>
+    <ul>
+     <li>Refactored the automation behind quote creation and customisation, improving load times in Salesforce CPQ.</li>
+     <li><span class="draft">Add before and after load times if you have them</span></li>
+    </ul>
+    <div class="slot"><svg viewBox="0 0 56 42" aria-hidden="true"><rect x="1" y="1" width="54" height="40" rx="4" fill="none" stroke="currentColor"/><path d="M8 32h8V20H8zM24 32h8V12h-8zM40 32h8V26h-8z" fill="none" stroke="currentColor"/></svg><span>Space for a before and after chart or flow diagram.</span></div>
+    <div class="tags"><span>Salesforce CPQ</span><span>Flow</span><span>Performance</span></div>
+   </article>
+   <article class="case">
+    <h3>Guided selling: next best action at every stage</h3>
+    <div class="meta">German cyber security company · Freelance · 2025 to present</div>
+    <ul>
+     <li>Standardised the sales process so reps are guided to the next best action for each customer at each opportunity stage.</li>
+    </ul>
+    <div class="slot"><svg viewBox="0 0 56 42" aria-hidden="true"><rect x="1" y="1" width="54" height="40" rx="4" fill="none" stroke="currentColor"/><path d="M6 21h10l4-6h10l4 6h16" fill="none" stroke="currentColor"/><circle cx="16" cy="21" r="2.5" fill="currentColor"/><circle cx="34" cy="21" r="2.5" fill="currentColor"/></svg><span>Space for a stage map or guidance screenshot.</span></div>
+    <div class="tags"><span>Sales Cloud</span><span>Path and guidance</span><span>RevOps</span></div>
+   </article>
+   <article class="case">
+    <div class="big">7 territories</div>
+    <h3>Sales Cloud rollout for a travel company</h3>
+    <div class="meta">Secret Escapes · Salesforce Administrator · 2015 to 2017</div>
+    <ul>
+     <li>Rolled out Sales Cloud to 6 departments across 7 territories, about 500 users.</li>
+     <li>Built Visualforce pages, controllers and triggers, and connected Adobe Sign and ETL tools.</li>
+     <li>Trained teams in every territory and wrote the documentation.</li>
+    </ul>
+    <div class="tags"><span>Sales Cloud</span><span>Apex</span><span>Visualforce</span><span>Training</span></div>
+   </article>
+   <article class="case">
+    <h3>Engineer recruiting app and a working Scrum intake</h3>
+    <div class="meta">Hometree, home services · Salesforce Specialist · 2017 to 2018</div>
+    <ul>
+     <li>Built a custom app to recruit installation engineers at scale.</li>
+     <li>Built advanced automation in Flow and Process Builder on a new trigger framework.</li>
+     <li>Set up Scrum and a stakeholder process for incoming Salesforce requests.</li>
+    </ul>
+    <div class="tags"><span>Custom apps</span><span>Apex</span><span>Flow</span><span>Scrum</span></div>
+   </article>
+  </div>
+  <p class="note">Freelance clients are described by industry and country only, until each client agrees to be named.</p>
+ </div>
+</section>
+
+<section class="band alt" id="experience">
+ <div class="wrap">
+  <h2>Experience</h2>
+  <div id="xp"></div>
+  <p class="early">Before Salesforce: Events and Marketing Coordinator at the London School of Economics (2014 to 2015), EMEA Social Media Coordinator at Oracle in Bucharest (2013 to 2014), Junior HR Specialist at PepsiCo in Bucharest (2012 to 2013).</p>
+ </div>
+</section>
+
+<section class="band" id="certifications">
+ <div class="wrap certs">
+  <div>
+   <h2>17x Salesforce certified</h2>
+   <p>17 certifications, all active and maintained, from Administrator in 2016 to Identity and Access Management Architect in 2026. Together they earn the System Architect and Application Architect credentials, marked below.</p>
+  </div>
+  <div class="cert-list" id="certs"></div>
+ </div>
+</section>
+
+<section class="band alt">
+ <div class="wrap two">
+  <div>
+   <h2>Education</h2>
+   <ul>
+    <li><b>The London School of Economics</b>, MSc Communication and Media Studies, 2014 to 2015 (2:1)</li>
+    <li><b>The University of Nottingham</b>, BA Joint Honours Spanish and Communication, 2008 to 2012 (First Class)</li>
+   </ul>
+  </div>
+  <div>
+   <h2>Languages</h2>
+   <ul>
+    <li>English and Romanian, fluent</li>
+    <li>Italian, B1 to B2</li>
+    <li>Spanish, B1</li>
+    <li>German, A2 to B1</li>
+   </ul>
+  </div>
+ </div>
+</section>
+</main>
+
+<section class="band contact" id="contact">
+ <div class="wrap">
+  <div>
+   <h2>Let's work together</h2>
+   <p>Available for Salesforce architecture and consulting projects, remote across Europe and the US, and on site in the UK from February 2027.</p>
+  </div>
+  <div>
+   <div class="btns"><a class="btn" href="https://www.linkedin.com/in/mihaelamuresan/" rel="noopener noreferrer">Connect on LinkedIn</a><a class="btn ghost" href="mailto:mihaela@vectorial.io">Email me</a></div>
+   <p class="note">mihaela@vectorial.io · linkedin.com/in/mihaelamuresan</p>
+  </div>
+ </div>
+</section>
+<footer><div class="wrap">© 2026 Mihaela Muresan. No tracking, no cookies.</div></footer>
+
+<script>
+{
+const START=2015.75, END=2027;
+const roles=[
+ {who:"Secret Escapes",sub:"Administrator",a:2015.75,b:2017.67},
+ {who:"Hometree",sub:"Specialist",a:2017.67,b:2018.25},
+ {who:"Empaua",sub:"Consultant",a:2018.25,b:2019.25},
+ {who:"Eigensonne",sub:"Solution Architect",a:2019.33,b:2024.25,lab:"50 → 450 users"},
+ {who:"Freelance",sub:"Consultant",a:2024.33,b:2025.17,gap:[2025.17,2025.58],gl:"Maternity leave",c:2025.58,d:2026.95}
+];
+const pct=x=>((x-START)/(END-START)*100).toFixed(2);
+const w=(a,b)=>((b-a)/(END-START)*100).toFixed(2);
+const ticks=[];for(let y=2016;y<=2026;y++)ticks.push(y);
+const tk=ticks.map(y=>`<i class="tick" style="left:${pct(y)}%"></i>`).join('');
+document.getElementById('gantt').innerHTML=roles.map(r=>`<div class="g-row"><div class="who">${r.who}<small>${r.sub}</small></div><div class="track">${tk}<span class="bar" style="left:${pct(r.a)}%;width:${w(r.a,r.b)}%">${r.lab?`<span class="lab">${r.lab}</span>`:''}</span>${r.gap?`<span class="bar gap" title="${r.gl}" style="left:${pct(r.gap[0])}%;width:${w(r.gap[0],r.gap[1])}%"></span><span class="bar" style="left:${pct(r.c)}%;width:${w(r.c,r.d)}%"></span>`:''}</div></div>`).join('');
+const axis=document.getElementById('axis');
+const drawAxis=()=>{const step=axis.clientWidth<420?2:1;axis.innerHTML=ticks.filter((y,i)=>i%step===0).map(y=>`<span style="left:${pct(y)}%">${axis.clientWidth<420?"'"+String(y).slice(2):y}</span>`).join('')};
+const ro=new ResizeObserver(drawAxis);ro.observe(axis);
+
+const xp=[
+ {when:"May 2024 to Feb 2025, Aug 2025 to present",t:"Salesforce Consultant, freelance",co:"Remote · SaaS, RevOps, FinTech and property management clients in the EU and US",b:["Guided sales process with next best action per opportunity stage for a German cyber security company","Customer portal that digitised the early sales process and cut average time to close for a German SaaS company","Automation refactoring that sped up CPQ quote creation for a US contracting software company"]},
+ {when:"May 2019 to Apr 2024",t:"Salesforce Solution Architect",co:"Eigensonne · Berlin and remote",b:["Grew the org from 50 to 450 users across every customer-facing department","Built and led a team of 9 admins and 2 developers","Implemented Account Engagement, Sales Cloud, Service Cloud, customer and partner portals and Field Service, integrated with Dynamics 365, Heroku and internal tools"]},
+ {when:"Apr 2018 to Apr 2019",t:"Salesforce Consultant",co:"Empaua · Berlin",b:["Ran two Berlin implementations from kickoff to go-live","Tech lead, project manager and hands-on builder across client projects"]},
+ {when:"Sep 2017 to Apr 2018",t:"Salesforce Specialist",co:"Hometree · London",b:["Advanced automation in Flow and Process Builder, plus a trigger framework for existing triggers","Custom recruiting app for installation engineers and a Visualforce order tracker for Operations","Introduced Scrum and a stakeholder intake for Salesforce requests"]},
+ {when:"Oct 2015 to Sep 2017",t:"Salesforce Administrator",co:"Secret Escapes · London",b:["Rolled out Sales Cloud to 6 departments in 7 territories, about 500 users","Visualforce pages, controllers and triggers; Adobe Sign and ETL integrations","Training and documentation for every territory"]}
+];
+document.getElementById('xp').innerHTML=xp.map(x=>`<div class="xp"><div class="when">${x.when}</div><div><h3>${x.t}</h3><div class="co">${x.co}</div><ul>${x.b.map(i=>`<li>${i}</li>`).join('')}</ul></div></div>`).join('');
+
+const groups=[
+ {h:"Architect",c:[["System Architect (credential)",2026],["Platform Identity and Access Management Architect",2026],["Platform Integration Architect",2024],["Platform Development Lifecycle and Deployment Architect",2023],["Application Architect (credential)",2020],["Platform Sharing and Visibility Architect",2020],["Platform Data Architect",2020]]},
+ {h:"Agentforce and consulting",c:[["Agentforce Specialist",2025],["CRM Analytics and Einstein Discovery Consultant",2020],["Agentforce Field Service and Operations Consultant",2018],["Experience Cloud Consultant",2018],["Agentforce Service Consultant",2017],["Agentforce Sales Consultant",2017]]},
+ {h:"Platform and product",c:[["Marketing Cloud Account Engagement Specialist",2019],["CPQ Administrator",2019],["Platform Developer",2017],["Platform Administrator II",2017],["Platform App Builder",2016],["Platform Administrator",2016]]},
+ {h:"In progress",next:1,c:[["Claude Certified Associate, Foundations","Studying"]]}
+];
+document.getElementById('certs').innerHTML=groups.map(g=>`<div class="cgroup"><h3>${g.h}</h3><ul>${g.c.map(([n,y])=>`<li${g.next?' class="next"':''}><span>${n}</span><span>${y}</span></li>`).join('')}</ul></div>`).join('');
+}
+</script>
+</body>
+</html>
