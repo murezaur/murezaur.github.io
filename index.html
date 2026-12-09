@@ -12,10 +12,10 @@
 /* VOICE  professional occasion: calm, confident, precise
    IDEA   an architect's portfolio: a release-notes style record of orgs built and scaled
    PICTURE a career Gantt at true time scale, 2015 to today, with the Eigensonne growth called out
-   COLOUR white ground, ink #14110f, ultramarine #1d2bd8 header band and bars, cool grey; night #0d0e18
+   COLOUR white ground, ink #14110f, indigo #3b3aa8 header band and bars, cool grey; night #0d0e18
    TYPE   Spectral 500 for headings, Inter for text
    LAYOUT name and summary across the top of the blue band, Gantt full width beneath; sections below in two columns, stacking under 600px */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf3);--mute:light-dark(#5c6170,#a3a7b8);--line:light-dark(#e3e5ec,#262838);--ultra:#1d2bd8;--band:light-dark(#1d2bd8,#141a7a);--soft:light-dark(#eef0fd,#171a33);--accent:light-dark(#1d2bd8,#8f99ff)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf3);--mute:light-dark(#5c6170,#a3a7b8);--line:light-dark(#e3e5ec,#262838);--ultra:#3b3aa8;--band:light-dark(#3b3aa8,#23225e);--soft:light-dark(#efeffa,#1a1a33);--accent:light-dark(#3b3aa8,#a4a3f5)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -51,7 +51,7 @@ nav a:hover,nav a:focus-visible{opacity:1;text-decoration:underline}
 .track{position:relative;height:30px}
 .bar{position:absolute;top:3px;height:24px;border-radius:4px;background:#fff;color:var(--ultra);font-size:13px;font-weight:600;display:flex;align-items:center;padding:0 8px;white-space:nowrap;overflow:visible}
 .bar.gap{background:repeating-linear-gradient(135deg,rgba(255,255,255,.35) 0 4px,transparent 4px 8px);color:#fff}
-.bar .lab{position:absolute;left:calc(100% + 8px);color:#fff;font-weight:500}
+.bar .lab{position:absolute;left:calc(100% + 8px);color:#fff;font-weight:500}.bar .lab.l{left:auto;right:calc(100% + 8px)}.g-row .who .wl{display:none}
 .axis{position:relative;height:22px;margin-left:calc(11em + 12px);font-size:13px;opacity:.8}
 .axis span{position:absolute;transform:translateX(-50%)}
 .tick{position:absolute;top:0;bottom:0;width:1px;background:rgba(255,255,255,.12)}
@@ -69,8 +69,170 @@ nav a:hover,nav a:focus-visible{opacity:1;text-decoration:underline}
 .slot{border:1.5px dashed var(--line);border-radius:8px;padding:16px;font-size:14px;color:var(--mute);display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;align-items:center}
 .slot svg{width:56px;height:42px}
 .case.wide{grid-column:1/-1}
+.stack{border:1px solid var(--line);border-radius:12px;padding:clamp(14px,2.4vw,28px);background:linear-gradient(180deg,var(--soft),transparent 70%)}
+.stack .ly{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:8px 16px;align-items:center;padding:12px 0;position:relative}
+.stack .ly+.ly{border-top:1px dashed var(--line)}
+.stack .lt{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.stack .lc{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start}
+.stack .ch{display:inline-flex;flex-direction:column;justify-content:center;font-size:14px;font-weight:500;line-height:1.25;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg)}
+.stack .ch small{font-size:12px;font-weight:400;color:var(--mute)}
+.stack .ch.fl{flex-direction:row;align-items:center;gap:6px}
+.stack .ch i{font-style:normal;color:var(--accent);padding:0 2px}
+.stack .ch.u{border-radius:999px;border-style:dashed}
+.stack .ch.sf{border-color:color-mix(in srgb,#00a1e0 45%,var(--line));background:color-mix(in srgb,#00a1e0 9%,var(--bg))}
+.stack .base{flex:1 1 20em;display:flex;flex-direction:column;justify-content:center;background:var(--ultra,#3b3aa8);color:#fff;border-radius:10px;padding:14px 18px;font-family:Spectral,Georgia,serif;font-size:22px;font-weight:600;line-height:1.15;box-shadow:0 6px 18px -8px rgba(29,43,216,.6)}
+.stack .base small{font-family:Inter,sans-serif;font-size:13px;font-weight:400;opacity:.85;margin-top:2px}
+.stack .ch.bk{border-style:dashed}
+.stack .grp{display:grid;grid-template-columns:repeat(auto-fill,minmax(13em,1fr));gap:12px}
+.stack .grp div{display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start}
+.stack .grp em{flex-basis:100%;font-style:normal;font-size:12px;color:var(--mute)}
+@media (max-width:640px){.stack .ly{grid-template-columns:1fr}}
+.stack .vt{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:8px}
+.stack .vt button{font:inherit;font-size:14px;font-weight:500;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.stack .vt button[aria-selected=true]{background:var(--ultra);border-color:var(--ultra);color:#fff}
+.stack .hint{font-size:12px;color:var(--mute);margin-left:auto}
+.stack [data-tip]{position:relative;cursor:help}
+.stack [data-tip]:hover::after,.stack [data-tip]:focus-visible::after,.stack [data-tip]:focus::after{content:attr(data-tip);position:absolute;z-index:6;top:calc(100% + 8px);left:0;width:max-content;max-width:min(260px,80vw);padding:8px 12px;border-radius:8px;background:var(--ink);color:var(--bg);font:400 13px/1.4 Inter,sans-serif;text-align:left;box-shadow:0 8px 24px -8px rgba(0,0,0,.4);pointer-events:none;white-space:normal}
+.stack [data-tip].tr::after{left:auto;right:0}
+.stack [data-tip]:focus{outline:2px solid var(--accent);outline-offset:2px}
+.stack .jr{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;counter-reset:s}
+.stack .jr li{position:relative;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:12px;display:flex;flex-direction:column;gap:6px}
+.stack .jr li:not(:last-child)::before{content:"";position:absolute;top:22px;right:-11px;width:12px;height:2px;background:var(--accent)}
+.stack .jr b{font-family:Spectral,Georgia,serif;font-size:18px;display:flex;align-items:center;gap:8px}
+.stack .jr b span{font:600 12px Inter,sans-serif;width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;background:var(--ultra);color:#fff}
+.stack .jr p{font-size:12.5px;color:var(--mute);margin:0;line-height:1.35}
+.stack .jr .lc{gap:6px}
+.stack .jr .ch{font-size:13px;padding:6px 10px}
+.stack .ch.base2{background:var(--ultra);color:#fff;border-color:var(--ultra)}
+.stack .jnote{font-size:13px;color:var(--mute);margin:12px 0 0}
+@media (max-width:1000px){.stack .jr{grid-template-columns:repeat(3,minmax(0,1fr))}.stack .jr li:nth-child(3)::before{display:none}}
+@media (max-width:640px){.stack .jr{grid-template-columns:1fr}.stack .jr li::before{display:none}.stack .hint{margin-left:0}}
+.comm{display:flex;flex-direction:column;gap:12px}
+.comm .ct{display:flex;flex-wrap:wrap;gap:6px}
+.comm .ct button{font:inherit;font-size:14px;font-weight:500;display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.comm .ct button span{width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;background:var(--soft);color:var(--accent);font-size:12px;font-weight:600}
+.comm .ct button[aria-selected=true]{background:var(--ultra);border-color:var(--ultra);color:#fff}
+.comm .ct button[aria-selected=true] span{background:#fff;color:var(--ultra)}
+.comm .cbody{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:20px;align-items:start}
+.comm .cv{position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#1b1d2b;aspect-ratio:1280/950}
+.comm .cv video{display:block;width:100%;height:100%;object-fit:contain}
+.comm .cv::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:var(--p,0%);background:var(--accent);transition:width .25s linear}
+.comm h4{font-family:Spectral,Georgia,serif;font-size:20px;margin:0 0 6px}
+.comm .ctext ul{margin:0;padding-left:20px}
+.comm .out{margin-top:16px;padding:12px 16px;border-radius:10px;background:var(--soft)}
+.comm .out b{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.comm .out ul{margin-top:4px}
+@media(max-width:800px){.comm .cbody{grid-template-columns:minmax(0,1fr)}}
+.cols2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px;align-items:start}.flowimg{margin:0}.flowimg .zoom img{background:#fff}.flowimg figcaption{font-size:13px;color:var(--mute);margin-top:6px}@media(max-width:800px){.cols2{grid-template-columns:minmax(0,1fr)}}
+[hidden]{display:none!important}
+.skills{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:-8px 0 14px}
+.skills>span{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:600;margin-right:4px}
+.skills button{font:inherit;font-size:14px;font-weight:500;padding:5px 12px;border-radius:999px;border:1px dashed var(--accent);background:transparent;color:var(--accent);cursor:pointer}
+.skills button b{font-weight:600;margin-left:6px;opacity:.7}
+.skills button[aria-pressed=true]{background:var(--accent);border-style:solid;color:var(--bg)}
+.skills button[aria-pressed=true]::after{content:" ×"}
+.ctabs.off button[aria-selected]{background:var(--bg);border-color:var(--line);color:var(--ink)}
+.filtnote{font-size:14px;color:var(--mute);margin:-6px 0 14px}
+.case,.xp{scroll-margin-top:72px}
+a.g-row{color:inherit;text-decoration:none;border-radius:6px;transition:background .15s}
+a.g-row:hover,a.g-row:focus-visible{background:rgba(255,255,255,.08)}
+@keyframes xpflash{0%{background:var(--soft)}100%{background:transparent}}.xp.flash{animation:xpflash 1.6s ease-out}
+.xp a.cs{display:inline-grid;place-items:center;width:26px;height:22px;padding:0;margin-left:8px;vertical-align:-5px;border-radius:6px;font-weight:600;text-decoration:none;white-space:nowrap;border:1px solid var(--accent);background:transparent;color:var(--accent)}
+.xp a.cs:hover,.xp a.cs:focus-visible{transform:none;background:var(--accent);color:var(--bg)}.xp a.cs svg{width:16px;height:16px}
+
+nav .links{display:flex;flex-wrap:wrap;gap:6px 22px}
+.contact .note{color:#fff;opacity:.85}
+.pipe li:not(:last-child)::after{z-index:1}
+@media(max-width:600px){.bigstat{grid-template-columns:1fr 1fr}.bigstat div:first-child{grid-column:1/-1}.bigstat b{font-size:24px}}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:10px 0 6px}
+.tiles div{border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.tiles b{font-family:Spectral,Georgia,serif;font-size:24px;font-weight:500;color:var(--accent);line-height:1.1}
+.tiles span{font-size:13px;color:var(--mute);line-height:1.35}
+.tiles .t{font-size:15px;color:var(--ink);font-weight:600}
+@media(max-width:800px){.tiles{grid-template-columns:1fr 1fr}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.chips span{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--soft);font-size:14px;font-weight:500}
+.chips span::before{content:"✓";font-weight:700;color:var(--accent)}
+.chips-h{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:16px 0 0}
+.ccount{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 10px}
+.ccount div{background:var(--soft);border-radius:10px;padding:12px 14px}
+.ccount b{display:block;font-family:Spectral,Georgia,serif;font-size:30px;font-weight:500;color:var(--accent);line-height:1}
+.ccount span{font-size:13px;color:var(--mute)}
+details.call summary{cursor:pointer;font-weight:600;color:var(--accent);padding:6px 0;list-style:none}
+details.call summary::-webkit-details-marker{display:none}
+details.call summary::after{content:" ↓"}details.call[open] summary::after{content:" ↑"}
+details.call .cert-list{margin-top:14px}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--mute);margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+@media(max-width:600px){.ccount{grid-template-columns:1fr 1fr 1fr;gap:8px}.ccount b{font-size:24px}}
+
+.case h4.sub{font-family:Spectral,Georgia,serif;font-size:18px;margin:14px 0 8px}
+.sched{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin:8px 0}
+.sched h4{font-family:Spectral,Georgia,serif;font-size:18px;margin:0 0 8px}
+.slots{display:flex;flex-direction:column;gap:6px}
+.slots div{display:grid;grid-template-columns:3.2em minmax(0,1fr) auto;gap:10px;align-items:center;font-size:13px}
+.slots time{color:var(--mute);font-variant-numeric:tabular-nums}
+.slots .lane{display:flex;gap:4px;height:26px;padding:3px;border-radius:8px;background:var(--soft)}
+.slots .m{flex:1;border-radius:5px;display:grid;place-items:center;font-size:11px;font-weight:600;color:#14361f}
+.slots .g{background:#7fd19b}.slots .y{background:#f4d35e;color:#4a3b00}.slots .free{flex:1;border:1px dashed var(--line);border-radius:5px}
+.slots small{color:var(--mute);font-size:12px;white-space:nowrap}
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.modes div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px;color:var(--mute);line-height:1.35}
+.modes b{display:block;font-size:14px;color:var(--ink);margin-bottom:2px}
+.modes .on{border-color:var(--accent);background:var(--soft)}
+.pipe.dev{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:800px){.sched{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.modes,.pipe.dev{grid-template-columns:minmax(0,1fr)}}
+
+.ctabs{display:flex;flex-wrap:wrap;gap:6px;margin:-8px 0 20px}
+.ctabs button{font:inherit;font-size:15px;font-weight:500;padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.ctabs button[aria-selected=true]{background:var(--ultra);border-color:var(--ultra);color:#fff}
+.case ul.lean{columns:auto}
+.pipe{list-style:none;margin:4px 0 6px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;counter-reset:p}
+.pipe li{position:relative;counter-increment:p;background:var(--soft);border-radius:10px;padding:12px 14px 12px 14px;display:flex;flex-direction:column;gap:2px}
+.pipe li::before{content:counter(p);font:600 12px Inter,sans-serif;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--ultra);color:#fff;margin-bottom:4px}
+.pipe li:not(:last-child)::after{content:"→";position:absolute;right:-10px;top:50%;transform:translate(50%,-50%);color:var(--accent);font-weight:600}
+.pipe b{font-size:15px}.pipe span{font-size:13px;color:var(--mute);line-height:1.35}
+.pipe.sm{grid-template-columns:repeat(2,minmax(0,1fr))}.pipe.sm li{flex-direction:row;align-items:center;gap:8px;padding:8px 12px}.pipe.sm li::before{margin:0;flex:none}.pipe.sm li::after{display:none}.pipe.sm b{font-size:14px;font-weight:500}
+.bigstat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:4px 0 6px}
+.bigstat div{background:var(--soft);border-radius:10px;padding:12px 14px}
+.bigstat b{display:block;font-family:Spectral,Georgia,serif;font-size:28px;font-weight:500;color:var(--accent);line-height:1.1}
+.bigstat span{font-size:13px;color:var(--mute)}
+.xp .lede{margin:0 0 8px}
+
+@keyframes csflash{0%{box-shadow:0 0 0 0 var(--accent)}100%{box-shadow:0 0 0 14px transparent}}.case.flash{animation:csflash 1.1s ease-out 2;border-color:var(--accent)}
+@media(max-width:700px){.pipe{grid-template-columns:minmax(0,1fr)}.pipe li:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-14px;transform:translateX(-50%)}}
+.diagram{margin:18px 0 6px}.diagram figcaption{font-size:.85rem;color:var(--muted,#667);margin-top:8px}
 .embed{position:relative;aspect-ratio:16/9;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--soft)}
 .embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.cols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:8px 32px}
+.walk{position:relative}
+.tl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;border-left:3px solid var(--accent);padding-left:16px}
+.tl div{display:flex;flex-direction:column}.tl b{font-family:Spectral,Georgia,serif;font-size:22px;font-weight:600;color:var(--accent)}.tl span{font-size:15px}
+.slide{flex:0 0 100%;scroll-snap-align:start;min-width:0}
+.panes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pane.none{display:flex;align-items:center;justify-content:center;text-align:center;border:1.5px dashed var(--line);border-radius:8px;color:var(--mute);font-size:14px;padding:16px;aspect-ratio:1200/722}
+.pane{margin:0;position:relative;min-width:0}
+.zoom{display:block;padding:0;border:0;background:none;cursor:zoom-in;width:100%}
+.zoom img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line);background:#0b2233}
+.zoom:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
+.lbl{position:absolute;top:8px;left:8px;z-index:1;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px}
+.lbl.old{background:#e8eaef;color:#30343d}.lbl.new{background:#d9ff3f;color:#14110f}
+.cap{font-size:15px;margin:6px 0 0}.cap b{color:var(--accent);font-variant-numeric:tabular-nums;margin-right:6px}
+.hint{font-size:14px;color:var(--mute)}
+.lb{position:fixed;inset:0;z-index:20;background:rgba(5,8,20,.92);display:none;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}
+.lb.on{display:flex}.lb img{max-width:100%;max-height:100%;border-radius:8px}
+
+.track2{display:flex;align-items:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;border-radius:8px;scrollbar-width:thin}
+.shot{flex:0 0 100%;scroll-snap-align:start;margin:0;min-width:0}
+.shot img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line);background:#0b2233}
+.shot figcaption{font-size:15px;padding-top:8px}
+.shot figcaption b{color:var(--accent);font-variant-numeric:tabular-nums;margin-right:6px}
+.wctl{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:4px}
+.wctl button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--soft);color:var(--accent);font-size:18px;cursor:pointer}
+.wctl button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wctl span{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
+.case.wide ul{columns:auto}
 .big{font-family:Spectral,Georgia,serif;font-size:44px;line-height:1;color:var(--accent)}
 .alt{background:var(--soft)}
 .xp{display:grid;grid-template-columns:12em minmax(0,1fr);gap:8px 32px;padding:20px 0;border-top:1px solid var(--line)}
@@ -83,9 +245,9 @@ nav a:hover,nav a:focus-visible{opacity:1;text-decoration:underline}
 .cert-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:28px 32px}
 .cgroup h3{font-size:19px;padding-bottom:8px;border-bottom:2px solid var(--accent);margin-bottom:6px}
 .cgroup ul{list-style:none;margin:0;padding:0}
-.cgroup li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}
-.cgroup li span:last-child{color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
-.cgroup li.next span:first-child{color:var(--mute)}
+.cgroup li{display:grid;grid-template-columns:minmax(0,1fr) 3em;gap:12px;align-items:start;padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}
+.cgroup li span:last-child{color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.cgroup li.next{grid-template-columns:minmax(0,1fr) auto;align-items:center}.cgroup li.next span:first-child{color:var(--ink)}.cgroup li.next span:last-child{font-size:12px;font-weight:600;color:var(--accent);background:var(--soft);border:1px dashed var(--accent);border-radius:999px;padding:2px 10px}
 .cert{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:14px 16px;font-size:15px;display:flex;gap:12px;align-items:center}
 .cert svg{flex:none;width:26px;height:26px}
 .cert.todo{border-style:dashed;color:var(--mute)}
@@ -101,33 +263,45 @@ footer{font-size:14px;color:var(--mute);padding:24px max(5vw,16px)}
 @media(prefers-reduced-motion:no-preference){.bar{animation:grow .9s ease-out both;transform-origin:left}@keyframes grow{from{transform:scaleX(0)}}html{scroll-behavior:smooth}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media(max-width:860px){.hero .top,.certs,.contact .wrap{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.cases,.two{grid-template-columns:minmax(0,1fr)}.xp{grid-template-columns:minmax(0,1fr)}.g-row{grid-template-columns:minmax(0,1fr);gap:4px}.axis{margin-left:0}nav .links{display:none}.bar .lab{display:none}}
+@media(max-width:600px){.cols,.tl,.panes{grid-template-columns:minmax(0,1fr)}.pane.none{display:none}.cases,.two{grid-template-columns:minmax(0,1fr)}.xp{grid-template-columns:minmax(0,1fr)}.g-row{grid-template-columns:minmax(0,1fr);gap:4px}.axis{margin-left:0}nav .links{flex-wrap:nowrap;overflow-x:auto;gap:18px;width:100%;scrollbar-width:none}nav .links a{font-size:14px;padding:4px 0;white-space:nowrap}nav b{font-size:18px}.bar .lab{display:none}.g-row .who .wl{display:block;font-style:normal;font-size:13px;font-weight:600;margin-top:2px}}
+
+.ctabs{gap:28px;margin:-4px 0 14px;border-bottom:1px solid var(--line)}
+.ctabs button,.ctabs button[aria-selected=true]{background:none;border:0;border-bottom:2px solid transparent;border-radius:0;padding:10px 0;margin-bottom:-1px;font-size:17px;color:var(--mute)}
+.ctabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--accent);font-weight:600}
+.ctabs.off button[aria-selected]{color:var(--mute);border-bottom-color:transparent;font-weight:500;background:none}
+.skills{margin:0 0 18px}
+.skills button{border:0;background:var(--soft);font-size:13px;padding:5px 12px}
+
+.tiles.roles{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tiles .r{font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--accent)}
+@media(max-width:800px){.tiles.roles{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.tiles.roles{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<nav aria-label="Main"><div class="wrap"><b>Mihaela Muresan</b><span class="links" style="display:flex;flex-wrap:wrap;gap:6px 22px"><a href="#work">Case studies</a><a href="#experience">Experience</a><a href="#certifications">Certifications</a><a href="#contact">Contact</a></span></div></nav>
+<nav aria-label="Main"><div class="wrap"><b>Mihaela Muresan</b><span class="links"><a href="#work">Case studies</a><a href="#experience">Experience</a><a href="#certifications">Certifications</a><a href="#contact">Contact</a></span></div></nav>
 
 <header class="hero band">
  <div class="wrap">
   <div class="top">
    <div>
     <h1>Mihaela Muresan</h1>
-    <p class="role">Salesforce Solution Architect · 17x Salesforce certified</p>
+    <p class="role">Salesforce Solution Architect · Delivery Lead · building with Claude Code</p>
     <p class="loc">Florence, Italy · relocating to Formby, UK in February 2027</p>
    </div>
-   <p class="sum">Ten years designing and scaling Salesforce orgs for fast-growing companies across Europe and the US: from a 500-user Sales Cloud rollout over seven territories to growing a 450-user org end to end and leading a team of eleven. <span class="draft">Draft summary</span></p>
+   <p class="sum">Ten years taking Salesforce programmes from scoping to adoption across Europe and the US. Now delivering client builds with Claude Code.</p>
   </div>
   <div class="facts">
-   <div><b>10+</b><span>years on Salesforce</span></div>
+   <div><b>10+</b><span>years in Salesforce delivery</span></div>
    <div><b>50 → 450</b><span>users in the Eigensonne org</span></div>
    <div><b>11</b><span>admins and developers led</span></div>
-   <div><b>17</b><span>active Salesforce certifications, plus 2 architect credentials</span></div>
+   <div><b>3</b><span>client builds with Claude Code in 2026</span></div>
   </div>
   <div class="gantt" aria-label="Career timeline">
    <h3>Career on Salesforce, to time scale</h3>
    <div id="gantt"></div>
    <div class="axis" id="axis"></div>
-   <p class="note">Hatched: maternity leave, March to July 2025. Back at work after five months.</p>
+   <p class="note">Hatched: maternity leave, March to July 2025.</p>
   </div>
  </div>
 </header>
@@ -136,99 +310,170 @@ footer{font-size:14px;color:var(--mute);padding:24px max(5vw,16px)}
 <section class="band" id="work">
  <div class="wrap">
   <h2>Case studies</h2>
-  <div class="cases">
-   <article class="case">
-    <div class="big">17 meeting types</div>
-    <h3>AI meeting-intelligence platform, built with Claude Code</h3>
-    <div class="meta">Candybox CRM Solutions · sole developer · May to July 2026 · live internally, customer rollout planned</div>
-    <ul>
-     <li>Turns Google Meet and Fathom recordings into short Slack summaries with decisions, risks, action items and owners, and @-mentions the people responsible.</li>
-     <li>Config-driven: 17 meeting-type prompts on Gemini, from discovery calls to QBRs, with Slack routing per customer, so a new client needs config rather than code.</li>
-     <li>Production-ready: no duplicate posts, rate-limit backoff, length control on AI output, dry runs and reprocessing tools.</li>
-     <li>Shipped with onboarding, UAT and runbook docs and a 14-story rollout plan. About 4,700 lines of code over 19 pull requests, with Claude Code writing the code while I owned the design, prompts and rollout.</li>
+    <div class="ctabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-t="lead">Delivery and ownership</button><button type="button" role="tab" aria-selected="false" data-t="tech">Technical builds</button></div>
+  <div class="skills" role="group" aria-label="Show case studies by skill"><span>Filter by</span><button type="button" data-k="scoping">Discovery and scoping</button><button type="button" data-k="stakeholders">Stakeholder management</button><button type="button" data-k="rollout">Implementation and delivery</button><button type="button" data-k="ai">AI delivery</button></div>
+  <p class="filtnote" id="filtnote" hidden></p>
+  <div class="cases" data-t="lead">
+   <article class="case wide" id="cs-bcs" data-skills="scoping stakeholders ai">
+    <h3>Customer portal redesign with Claude Code</h3>
+    <div class="meta">Business mobile provider, Germany · Senior Consultant</div>
+    <div class="tl" aria-label="Project timeline"><div><b>Feb 2025</b><span>v1 built and rolled out by me: an Experience Cloud site running a Screen Flow</span></div><div><b>Aug 2026</b><span>v2 redesign delivered in 4 weeks with an external UI/UX designer (Figma) and Claude Code</span></div></div>
+    <ul class="lean">
+     <li>Gathered requirements and clarified the spec with the sales leads and the internal programme manager, estimated the effort, and found ways to reduce it without lowering technical quality.</li>
+     <li>Hit a 4-week deadline by scoping tightly: kept the existing site and Flow logic, and built from an external designer's Figma screens.</li>
+     <li>Used Claude Code to build reusable components that the client's own admins can maintain.</li>
     </ul>
-    <div class="tags"><span>Claude Code</span><span>Gemini</span><span>Prompt design</span><span>Google Apps Script</span><span>Slack API</span><span>OAuth / JWT</span></div>
+    <div class="walk" aria-label="Before and after screen walkthrough">
+     <div class="track2" id="walk" tabindex="0"><div class="slide"><div class="panes"><figure class="pane"><span class="lbl old">Before · 2025</span><button type="button" class="zoom" data-src="img/bcs/v1-01.jpg" aria-label="Enlarge Before · 2025 screen"><img src="img/bcs/v1-01.jpg" alt="Before · 2025 screen" loading="lazy" width="1200" height="722"></button></figure><figure class="pane"><span class="lbl new">After · 2026</span><button type="button" class="zoom" data-src="img/bcs/v2-01.jpg" aria-label="Enlarge After · 2026 screen"><img src="img/bcs/v2-01.jpg" alt="After · 2026 screen" loading="lazy" width="1200" height="722"></button></figure></div><p class="cap">Welcome screen</p></div><div class="slide"><div class="panes"><figure class="pane"><span class="lbl old">Before · 2025</span><button type="button" class="zoom" data-src="img/bcs/v1-02.jpg" aria-label="Enlarge Before · 2025 screen"><img src="img/bcs/v1-02.jpg" alt="Before · 2025 screen" loading="lazy" width="1200" height="722"></button></figure><figure class="pane"><span class="lbl new">After · 2026</span><button type="button" class="zoom" data-src="img/bcs/v2-02.jpg" aria-label="Enlarge After · 2026 screen"><img src="img/bcs/v2-02.jpg" alt="After · 2026 screen" loading="lazy" width="1200" height="722"></button></figure></div><p class="cap">Consent to record the call</p></div><div class="slide"><div class="panes"><figure class="pane"><span class="lbl old">Before · 2025</span><button type="button" class="zoom" data-src="img/bcs/v1-04.jpg" aria-label="Enlarge Before · 2025 screen"><img src="img/bcs/v1-04.jpg" alt="Before · 2025 screen" loading="lazy" width="1200" height="722"></button></figure><figure class="pane"><span class="lbl new">After · 2026</span><button type="button" class="zoom" data-src="img/bcs/v2-04.jpg" aria-label="Enlarge After · 2026 screen"><img src="img/bcs/v2-04.jpg" alt="After · 2026 screen" loading="lazy" width="1200" height="722"></button></figure></div><p class="cap">Why customers choose the provider</p></div><div class="slide"><div class="panes"><figure class="pane"><span class="lbl old">Before · 2025</span><button type="button" class="zoom" data-src="img/bcs/v1-05.jpg" aria-label="Enlarge Before · 2025 screen"><img src="img/bcs/v1-05.jpg" alt="Before · 2025 screen" loading="lazy" width="1200" height="722"></button></figure><figure class="pane"><span class="lbl new">After · 2026</span><button type="button" class="zoom" data-src="img/bcs/v2-06.jpg" aria-label="Enlarge After · 2026 screen"><img src="img/bcs/v2-06.jpg" alt="After · 2026 screen" loading="lazy" width="1200" height="722"></button></figure></div><p class="cap">Next steps</p></div><div class="slide"><div class="panes"><figure class="pane"><span class="lbl old">Before · 2025</span><button type="button" class="zoom" data-src="img/bcs/v1-09.jpg" aria-label="Enlarge Before · 2025 screen"><img src="img/bcs/v1-09.jpg" alt="Before · 2025 screen" loading="lazy" width="1200" height="722"></button></figure><figure class="pane"><span class="lbl new">After · 2026</span><button type="button" class="zoom" data-src="img/bcs/v2-08.jpg" aria-label="Enlarge After · 2026 screen"><img src="img/bcs/v2-08.jpg" alt="After · 2026 screen" loading="lazy" width="1200" height="722"></button></figure></div><p class="cap">Contact details and areas of responsibility</p></div><div class="slide"><div class="panes"><figure class="pane"><span class="lbl old">Before · 2025</span><button type="button" class="zoom" data-src="img/bcs/v1-10.jpg" aria-label="Enlarge Before · 2025 screen"><img src="img/bcs/v1-10.jpg" alt="Before · 2025 screen" loading="lazy" width="1200" height="722"></button></figure><figure class="pane"><span class="lbl new">After · 2026</span><button type="button" class="zoom" data-src="img/bcs/v2-09.jpg" aria-label="Enlarge After · 2026 screen"><img src="img/bcs/v2-09.jpg" alt="After · 2026 screen" loading="lazy" width="1200" height="722"></button></figure></div><p class="cap">Preferred meeting channel</p></div><div class="slide"><div class="panes"><figure class="pane"><span class="lbl old">Before · 2025</span><button type="button" class="zoom" data-src="img/bcs/v1-11.jpg" aria-label="Enlarge Before · 2025 screen"><img src="img/bcs/v1-11.jpg" alt="Before · 2025 screen" loading="lazy" width="1200" height="722"></button></figure><figure class="pane"><span class="lbl new">After · 2026</span><button type="button" class="zoom" data-src="img/bcs/v2-11.jpg" aria-label="Enlarge After · 2026 screen"><img src="img/bcs/v2-11.jpg" alt="After · 2026 screen" loading="lazy" width="1200" height="722"></button></figure></div><p class="cap">How the current provider supports them</p></div><div class="slide"><div class="panes"><figure class="pane"><span class="lbl old">Before · 2025</span><button type="button" class="zoom" data-src="img/bcs/v1-12.jpg" aria-label="Enlarge Before · 2025 screen"><img src="img/bcs/v1-12.jpg" alt="Before · 2025 screen" loading="lazy" width="1200" height="722"></button></figure><figure class="pane"><span class="lbl new">After · 2026</span><button type="button" class="zoom" data-src="img/bcs/v2-12.jpg" aria-label="Enlarge After · 2026 screen"><img src="img/bcs/v2-12.jpg" alt="After · 2026 screen" loading="lazy" width="1200" height="722"></button></figure></div><p class="cap">Current networks and satisfaction. Ratings moved from a pop-up to inline stars</p></div><div class="slide"><div class="panes"><figure class="pane"><span class="lbl old">Before · 2025</span><button type="button" class="zoom" data-src="img/bcs/v1-13.jpg" aria-label="Enlarge Before · 2025 screen"><img src="img/bcs/v1-13.jpg" alt="Before · 2025 screen" loading="lazy" width="1200" height="722"></button></figure><figure class="pane"><span class="lbl new">After · 2026</span><button type="button" class="zoom" data-src="img/bcs/v2-13.jpg" aria-label="Enlarge After · 2026 screen"><img src="img/bcs/v2-13.jpg" alt="After · 2026 screen" loading="lazy" width="1200" height="722"></button></figure></div><p class="cap">Previous providers</p></div><div class="slide"><div class="panes"><figure class="pane"><span class="lbl old">Before · 2025</span><button type="button" class="zoom" data-src="img/bcs/v1-15.jpg" aria-label="Enlarge Before · 2025 screen"><img src="img/bcs/v1-15.jpg" alt="Before · 2025 screen" loading="lazy" width="1200" height="722"></button></figure><figure class="pane"><span class="lbl new">After · 2026</span><button type="button" class="zoom" data-src="img/bcs/v2-14.jpg" aria-label="Enlarge After · 2026 screen"><img src="img/bcs/v2-14.jpg" alt="After · 2026 screen" loading="lazy" width="1200" height="722"></button></figure></div><p class="cap">Credits not shown on the bill</p></div><div class="slide"><div class="panes"><figure class="pane"><span class="lbl old">Before · 2025</span><button type="button" class="zoom" data-src="img/bcs/v1-16.jpg" aria-label="Enlarge Before · 2025 screen"><img src="img/bcs/v1-16.jpg" alt="Before · 2025 screen" loading="lazy" width="1200" height="722"></button></figure><figure class="pane"><span class="lbl new">After · 2026</span><button type="button" class="zoom" data-src="img/bcs/v2-15.jpg" aria-label="Enlarge After · 2026 screen"><img src="img/bcs/v2-15.jpg" alt="After · 2026 screen" loading="lazy" width="1200" height="722"></button></figure></div><p class="cap">SIM card table with bulk actions and CSV upload</p></div><div class="slide"><div class="panes"><figure class="pane"><span class="lbl old">Before · 2025</span><button type="button" class="zoom" data-src="img/bcs/v1-14.jpg" aria-label="Enlarge Before · 2025 screen"><img src="img/bcs/v1-14.jpg" alt="Before · 2025 screen" loading="lazy" width="1200" height="722"></button></figure><figure class="pane"><span class="lbl new">After · 2026</span><button type="button" class="zoom" data-src="img/bcs/v2-16.jpg" aria-label="Enlarge After · 2026 screen"><img src="img/bcs/v2-16.jpg" alt="After · 2026 screen" loading="lazy" width="1200" height="722"></button></figure></div><p class="cap">Goals and requirements</p></div><div class="slide"><div class="panes"><div class="pane none"><span>New screen in 2026. There was no 2025 version.</span></div><figure class="pane"><span class="lbl new">After · 2026</span><button type="button" class="zoom" data-src="img/bcs/v2-17.jpg" aria-label="Enlarge After · 2026 screen"><img src="img/bcs/v2-17.jpg" alt="After · 2026 screen" loading="lazy" width="1200" height="722"></button></figure></div><p class="cap">New in 2026: mobile summary with scores and savings flags</p></div><div class="slide"><div class="panes"><div class="pane none"><span>New screen in 2026. There was no 2025 version.</span></div><figure class="pane"><span class="lbl new">After · 2026</span><button type="button" class="zoom" data-src="img/bcs/v2-18.jpg" aria-label="Enlarge After · 2026 screen"><img src="img/bcs/v2-18.jpg" alt="After · 2026 screen" loading="lazy" width="1200" height="722"></button></figure></div><p class="cap">New in 2026: hardware and management intro</p></div><div class="slide"><div class="panes"><div class="pane none"><span>New screen in 2026. There was no 2025 version.</span></div><figure class="pane"><span class="lbl new">After · 2026</span><button type="button" class="zoom" data-src="img/bcs/v2-21.jpg" aria-label="Enlarge After · 2026 screen"><img src="img/bcs/v2-21.jpg" alt="After · 2026 screen" loading="lazy" width="1200" height="722"></button></figure></div><p class="cap">New in 2026: devices in use</p></div><div class="slide"><div class="panes"><figure class="pane"><span class="lbl old">Before · 2025</span><button type="button" class="zoom" data-src="img/bcs/v1-18.jpg" aria-label="Enlarge Before · 2025 screen"><img src="img/bcs/v1-18.jpg" alt="Before · 2025 screen" loading="lazy" width="1200" height="722"></button></figure><figure class="pane"><span class="lbl new">After · 2026</span><button type="button" class="zoom" data-src="img/bcs/v2-22.jpg" aria-label="Enlarge After · 2026 screen"><img src="img/bcs/v2-22.jpg" alt="After · 2026 screen" loading="lazy" width="1200" height="722"></button></figure></div><p class="cap">Procurement effort, rebuilt as a challenges matrix</p></div><div class="slide"><div class="panes"><figure class="pane"><span class="lbl old">Before · 2025</span><button type="button" class="zoom" data-src="img/bcs/v1-21.jpg" aria-label="Enlarge Before · 2025 screen"><img src="img/bcs/v1-21.jpg" alt="Before · 2025 screen" loading="lazy" width="1200" height="722"></button></figure><figure class="pane"><span class="lbl new">After · 2026</span><button type="button" class="zoom" data-src="img/bcs/v2-23.jpg" aria-label="Enlarge After · 2026 screen"><img src="img/bcs/v2-23.jpg" alt="After · 2026 screen" loading="lazy" width="1200" height="722"></button></figure></div><p class="cap">Damage, support requests and incidents</p></div><div class="slide"><div class="panes"><figure class="pane"><span class="lbl old">Before · 2025</span><button type="button" class="zoom" data-src="img/bcs/v1-27.jpg" aria-label="Enlarge Before · 2025 screen"><img src="img/bcs/v1-27.jpg" alt="Before · 2025 screen" loading="lazy" width="1200" height="722"></button></figure><figure class="pane"><span class="lbl new">After · 2026</span><button type="button" class="zoom" data-src="img/bcs/v2-28.jpg" aria-label="Enlarge After · 2026 screen"><img src="img/bcs/v2-28.jpg" alt="After · 2026 screen" loading="lazy" width="1200" height="722"></button></figure></div><p class="cap">Device management (MDM) tool and owner</p></div><div class="slide"><div class="panes"><figure class="pane"><span class="lbl old">Before · 2025</span><button type="button" class="zoom" data-src="img/bcs/v1-25.jpg" aria-label="Enlarge Before · 2025 screen"><img src="img/bcs/v1-25.jpg" alt="Before · 2025 screen" loading="lazy" width="1200" height="722"></button></figure><figure class="pane"><span class="lbl new">After · 2026</span><button type="button" class="zoom" data-src="img/bcs/v2-29.jpg" aria-label="Enlarge After · 2026 screen"><img src="img/bcs/v2-29.jpg" alt="After · 2026 screen" loading="lazy" width="1200" height="722"></button></figure></div><p class="cap">Next device order. A pop-up became an inline form</p></div><div class="slide"><div class="panes"><div class="pane none"><span>New screen in 2026. There was no 2025 version.</span></div><figure class="pane"><span class="lbl new">After · 2026</span><button type="button" class="zoom" data-src="img/bcs/v2-33.jpg" aria-label="Enlarge After · 2026 screen"><img src="img/bcs/v2-33.jpg" alt="After · 2026 screen" loading="lazy" width="1200" height="722"></button></figure></div><p class="cap">New in 2026: booking the follow-up appointment</p></div></div>
+     <div class="wctl"><button type="button" id="wprev" aria-label="Previous screen">←</button><span id="wpos">1 / 20</span><button type="button" id="wnext" aria-label="Next screen">→</button><span class="hint">Before and after, screen by screen. Tap one to enlarge it.</span></div>
+    </div>
+    <p class="note">Screens shown in German as built. Client branding and test data are blurred.</p>
+    <div class="tags"><span>End-to-end ownership</span><span>Scoping</span><span>Repeat client</span><span>AI-enabled delivery</span><span>Experience Cloud</span><span>Claude Code</span></div>
    </article>
-   <article class="case">
-    <h3>Guided needs analysis for a telecoms customer portal</h3>
-    <div class="meta">Telecoms provider · Freelance · 2026</div>
-    <ul>
-     <li>Redesigned an Experience Cloud flow that walks customers through their current call plans, SIM cards and tariffs before sales gets involved.</li>
-     <li>Gives the sales team what they need to recommend a better plan on the first call. Built with Claude Code as a delivery partner.</li>
-    </ul>
-    <div class="slot"><svg viewBox="0 0 56 42" aria-hidden="true"><rect x="1" y="1" width="54" height="40" rx="4" fill="none" stroke="currentColor"/><path d="M8 12h40M8 20h28M8 28h34" stroke="currentColor"/><rect x="36" y="31" width="14" height="6" rx="2" fill="currentColor" opacity=".5"/></svg><span>Space for a click-through of every screen, with the client's name and logos blurred.</span></div>
-    <div class="tags"><span>Experience Cloud</span><span>Screen Flow</span><span>Guided selling</span></div>
-   </article>
-   <article class="case">
-    <div class="big">50 → 450</div>
-    <h3>Scaling a company-wide Salesforce org</h3>
+   <article class="case wide" id="cs-es" data-skills="scoping stakeholders rollout">
+    <h3>Leading the company-wide Salesforce rollout and digitisation of the whole value chain</h3>
     <div class="meta">Eigensonne, solar energy · Solution Architect · 2019 to 2024</div>
-    <ul>
-     <li>Grew the org from 50 to 450 users, covering every customer-facing team from Marketing to Service and Finance.</li>
+    <ul class="lean">
+     <li>Accountable for rolling Salesforce out to every department, from marketing to finance: 50 → 450 users.</li>
      <li>Built and led a team of 9 admins and 2 developers.</li>
-     <li>Delivered Sales Cloud, Service Cloud, Account Engagement (Pardot), customer and partner portals and Field Service.</li>
-     <li>Integrated Salesforce with Dynamics 365, Heroku and internal tools, working with product managers on the company's tech roadmap.</li>
+     <li>Shaped the tech roadmap with product managers and brought every tool below onto one platform.</li>
     </ul>
-    <div class="slot"><svg viewBox="0 0 56 42" aria-hidden="true"><rect x="1" y="1" width="54" height="40" rx="4" fill="none" stroke="currentColor"/><circle cx="16" cy="14" r="4" fill="currentColor" opacity=".5"/><path d="M4 36l14-12 10 8 8-6 16 10" fill="none" stroke="currentColor"/></svg><span>Space for an architecture diagram or org overview, once you upload one.</span></div>
-    <div class="tags"><span>Sales Cloud</span><span>Service Cloud</span><span>Experience Cloud</span><span>Field Service</span><span>Integrations</span><span>Team leadership</span></div>
+    <figure class="diagram stack" aria-label="Salesforce landscape at Eigensonne">
+     <div class="vt" role="tablist"><button type="button" role="tab" aria-selected="true" data-v="layers">By layer</button><button type="button" role="tab" aria-selected="false" data-v="journey">Lead's journey</button><span class="hint">Hover or tap a tool to see how we used it</span></div>
+     <div class="view" data-v="layers">
+     <div class="ly"><span class="lt">Who logs in</span><div class="lc"><span class="ch u" tabindex="0" data-tip="Sales partners who sold on our behalf and tracked their leads in the partner portal.">Partners</span><span class="ch u" tabindex="0" data-tip="Homeowners who followed their project and documents in the customer portal.">Customers</span><span class="ch u" tabindex="0" data-tip="Installers who received and completed their jobs through Field Service.">Craftsmen</span></div></div>
+     <div class="ly"><span class="lt">Salesforce clouds</span><div class="lc"><span class="ch sf" tabindex="0" data-tip="Customer support: cases, requests and after-sales service.">Service Cloud</span><span class="ch sf" tabindex="0" data-tip="Marketing campaigns, emails and lead nurturing.">Account Engagement<small>Pardot</small></span><span class="ch sf" tabindex="0" data-tip="Partner and customer portals on top of Salesforce data.">Experience Cloud<small>partner and customer portals</small></span><span class="ch sf" tabindex="0" data-tip="Hosted our custom-built apps, including the Solar Designer, so customers, craftsmen and planners could manage installations in one place.">Heroku</span><span class="ch sf" tabindex="0" data-tip="Scheduling and dispatching craftsmen for installations.">Field Service<small>for craftsmen</small></span></div></div>
+     <div class="ly core"><span class="lt">Core</span><div class="lc"><span class="base" tabindex="0" data-tip="Leads, opportunities, customers and projects. Every other tool reads from or writes to it.">Sales Cloud<small>the base layer every team and tool connects to</small></span><span class="ch bk" tabindex="0" data-tip="Automated backups of all Salesforce data.">Own<small>backup</small></span></div></div>
+     <div class="ly"><span class="lt">Integrations</span><div class="lc grp">
+      <div><em>Automation</em><span class="ch fl" tabindex="0" data-tip="Connected many of these tools to each other and to Salesforce without custom code.">Zapier <i>→</i> Slack</span></div>
+      <div><em>Sales and calls</em><span class="ch" tabindex="0" data-tip="Customers booked their own appointments, logged in Salesforce.">Calendly</span><span class="ch" tabindex="0" data-tip="Phone calls, with call logs attached to the Salesforce record.">Aircall</span><span class="ch" tabindex="0" data-tip="Video sales meetings with customers.">Demodesk</span><span class="ch" tabindex="0" data-tip="Synced sales emails into Salesforce automatically.">Match My Email</span><span class="ch" tabindex="0" data-tip="Customer conversations on WhatsApp, logged in Salesforce.">WhatsApp via Twilio</span></div>
+      <div><em>Login</em><span class="ch" tabindex="0" data-tip="Secure login for the partner and customer portals.">Auth0</span></div>
+      <div><em>Planning</em><span class="ch" tabindex="0" data-tip="Our custom-built app where the planning team designed the panel and battery installation for each property.">Solar designer</span></div>
+      <div><em>Documents</em><span class="ch fl" tabindex="0" data-tip="Stored project documents in Amazon S3, linked to Salesforce records.">DocuVault <i>→</i> Amazon S3</span><span class="ch" tabindex="0" data-tip="E-signatures for customer contracts.">DocuSign</span></div>
+      <div><em>People</em><span class="ch" tabindex="0" data-tip="Holidays and days off, fed automatically to other systems for planning.">Personio</span></div>
+     </div></div>
+    </div>
+     <div class="view" data-v="journey" hidden><ol class="jr"><li><b><span>1</span>Attract</b><p>Marketing and lead capture</p><div class="lc"><span class="ch sf" tabindex="0" data-tip="Marketing campaigns, emails and lead nurturing.">Account Engagement</span><span class="ch" tabindex="0" data-tip="Connected many of these tools to each other and to Salesforce without custom code.">Zapier</span><span class="ch sf" tabindex="0" data-tip="Partner and customer portals on top of Salesforce data.">Experience Cloud<small>partner portal</small></span></div></li><li><b><span>2</span>Sell</b><p>Calls, meetings and follow-up</p><div class="lc"><span class="ch base2" tabindex="0" data-tip="Leads, opportunities, customers and projects. Every other tool reads from or writes to it.">Sales Cloud</span><span class="ch" tabindex="0" data-tip="Customers booked their own appointments, logged in Salesforce.">Calendly</span><span class="ch" tabindex="0" data-tip="Phone calls, with call logs attached to the Salesforce record.">Aircall</span><span class="ch" tabindex="0" data-tip="Video sales meetings with customers.">Demodesk</span><span class="ch" tabindex="0" data-tip="Customer conversations on WhatsApp, logged in Salesforce.">WhatsApp via Twilio</span><span class="ch" tabindex="0" data-tip="Synced sales emails into Salesforce automatically.">Match My Email</span></div></li><li><b><span>3</span>Plan</b><p>Designing each installation</p><div class="lc"><span class="ch" tabindex="0" data-tip="Our custom-built app where the planning team designed the panel and battery installation for each property.">Solar designer</span><span class="ch sf" tabindex="0" data-tip="Hosted our custom-built apps, including the Solar Designer, so customers, craftsmen and planners could manage installations in one place.">Heroku</span></div></li><li><b><span>4</span>Sign</b><p>Contracts and documents</p><div class="lc"><span class="ch" tabindex="0" data-tip="E-signatures for customer contracts.">DocuSign</span><span class="ch" tabindex="0" data-tip="Stored project documents in Amazon S3, linked to Salesforce records.">DocuVault</span></div></li><li><b><span>5</span>Install</b><p>Scheduling the craftsmen</p><div class="lc"><span class="ch sf" tabindex="0" data-tip="Scheduling and dispatching craftsmen for installations.">Field Service</span><span class="ch" tabindex="0" data-tip="Holidays and days off, fed automatically to other systems for planning.">Personio</span></div></li><li><b><span>6</span>Support</b><p>After-sales care</p><div class="lc"><span class="ch sf" tabindex="0" data-tip="Customer support: cases, requests and after-sales service.">Service Cloud</span><span class="ch sf" tabindex="0" data-tip="Partner and customer portals on top of Salesforce data.">Experience Cloud<small>customer portal</small></span><span class="ch" tabindex="0" data-tip="Secure login for the partner and customer portals.">Auth0</span></div></li></ol><p class="jnote">Sales Cloud holds the record from first touch to after-sales. Slack alerts and Own backups run across every stage.</p></div>
+     <figcaption>The Salesforce landscape at Eigensonne.</figcaption>
+    </figure>
+    <div class="tags"><span>Programme ownership</span><span>Team leadership</span><span>Roadmap</span><span>Rollout and adoption</span></div>
    </article>
-   <article class="case wide">
+   <article class="case wide" id="cs-cbox" data-skills="scoping rollout ai">
+    <h3>Customised to-do lists for individual call attendees, built with Claude Code</h3>
+    <div class="meta">Candybox CRM Solutions · Senior Consultant, sole developer and PM · May to July 2026 · live internally, customer rollout planned</div>
+    <ol class="pipe" aria-label="How it works">
+     <li><b>Call ends</b><span>Google Meet or Fathom recording</span></li>
+     <li><b>Transcript picked up</b><span>matched to the customer and meeting type</span></li>
+     <li><b>AI reads it</b><span>decisions, risks and action items with owners</span></li>
+     <li><b>Slack or Teams</b><span>each attendee is @-mentioned with their own to-dos</span></li>
+    </ol>
+    <ul class="lean">
+     <li>Sends each meeting attendee their own to-dos, for accountability and transparency, as a package for Candybox clients.</li>
+     <li>A new client or meeting type is a config change, not new code.</li>
+    </ul>
+    <p class="chips-h">My roles, from idea to rollout</p>
+    <div class="tiles roles" aria-label="My roles on the project">
+     <div><span class="r">Discovery</span><span class="t">Shaped the offer with the CEO</span><span>A package Candybox could sell to its clients</span></div>
+     <div><span class="r">Solution design</span><span class="t">Designed it to be reusable</span><span>Any client can install it, not just us</span></div>
+     <div><span class="r">Planning</span><span class="t">14 Jira stories, estimated</span><span>Scoped and estimated the proof of concept</span></div>
+     <div><span class="r">Build</span><span class="t">Sole developer</span><span>Built with Claude Code in about 8 weeks</span></div>
+     <div><span class="r">Rollout</span><span class="t">Two rollout plans</span><span>Candybox first, then client installs, with 3 install options</span></div>
+     <div><span class="r">Enablement</span><span class="t">Setup guides and UAT</span><span>For Candybox and future clients, with sign-off criteria</span></div>
+    </div>
+    <div class="tags"><span>Product discovery</span><span>Solution design</span><span>Project management</span><span>AI-enabled delivery</span><span>Claude Code</span></div>
+   </article>
+   <article class="case wide" id="cs-comm" data-skills="rollout">
     <h3>Customer community for a solar energy company</h3>
-    <div class="meta">Eigensonne · Solution Architect · demo board with walkthrough videos</div>
-    <p>A B2C Experience Cloud community where solar customers follow their installation, manage their contract and get support, all built on the company's Salesforce org. The board below walks through it screen by screen.</p>
-    <div class="embed"><iframe src="https://miro.com/app/live-embed/uXjVNofkIdk=/?embedMode=view_only_without_ui&amp;moveToViewport=-15029,-31006,133924,108331&amp;embedId=534033685552" title="Customer community deep dive, Miro board" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen" allowfullscreen></iframe></div>
-    <p class="note">If the board doesn't load, <a href="https://miro.com/app/board/uXjVNofkIdk=/" rel="noopener noreferrer">open it in Miro</a>.</p>
-    <div class="tags"><span>Experience Cloud</span><span>Customer portal</span><span>B2C</span></div>
+    <div class="meta">Eigensonne · Solution Architect · Experience Cloud</div>
+    <p>Customers saw their offers, savings and ROI, and signed online.</p>
+    <div class="comm" id="comm" data-src="img/community/01-login,img/community/02,img/community/03,img/community/04,img/community/05">
+     <div class="ct" role="tablist"><button type="button" role="tab" aria-selected="true" data-i="0"><span>1</span>Passwordless login</button><button type="button" role="tab" aria-selected="false" data-i="1"><span>2</span>Offers at a glance</button><button type="button" role="tab" aria-selected="false" data-i="2"><span>3</span>Return on investment</button><button type="button" role="tab" aria-selected="false" data-i="3"><span>4</span>Signing with DocuSign</button><button type="button" role="tab" aria-selected="false" data-i="4"><span>5</span>Sales notified</button></div>
+     <div class="cbody">
+      <div class="cv"><video id="cvid" muted playsinline preload="metadata" poster="img/community/01-login.jpg" src="img/community/01-login.mp4" aria-label="Screen recording of the customer portal"></video></div>
+      <div class="ctext"><div class="cp" data-i="0"><h4>Passwordless login</h4><ul><li>Customers got access automatically once their deal reached the offer stage.</li><li>No passwords: they logged in with a magic link or a one-time code sent to their email.</li></ul></div><div class="cp" data-i="1" hidden><h4>Offers at a glance</h4><ul><li>Every offer side by side as soon as they logged in.</li><li>Charts and figures on their savings, independence and CO₂.</li><li>Downloadable product sheets.</li></ul></div><div class="cp" data-i="2" hidden><h4>Return on investment</h4><ul><li>ROI charts generated for each offer.</li><li>Investment against return, year by year.</li><li>A photo rendering of the finished PV system on their own house.</li></ul></div><div class="cp" data-i="3" hidden><h4>Signing with DocuSign</h4><ul><li>Customers generated and signed their own contract through DocuSign.</li><li>Or they downloaded the PDF and signed it by hand.</li></ul></div><div class="cp" data-i="4" hidden><h4>Sales notified</h4><ul><li>Sales was notified automatically the moment a contract was signed, and the quote in Salesforce updated.</li></ul></div>
+       <div class="out"><b>Outcomes</b><div class="chips"><span>More transparency</span><span>Shorter offer calls</span><span>Faster decisions</span></div></div>
+      </div>
+     </div>
+     <p class="note">Recorded on a test account. Contact details are blurred. Each clip plays through, then moves on to the next step.</p>
+    </div>
+    <div class="tags"><span>Customer experience</span><span>Self-service</span><span>Experience Cloud</span><span>DocuSign</span></div>
    </article>
-   <article class="case">
-    <h3>Customer portal that shortened the sales cycle</h3>
-    <div class="meta">German SaaS company · Freelance · 2024 to 2025</div>
-    <ul>
-     <li>Designed and built a customer portal that digitised and standardised the early sales process.</li>
-     <li>Reduced average time to close. <span class="draft">Add the % if you have it</span></li>
-    </ul>
-    <div class="slot"><svg viewBox="0 0 56 42" aria-hidden="true"><rect x="1" y="1" width="54" height="40" rx="4" fill="none" stroke="currentColor"/><path d="M1 10h54M8 18h20M8 24h30M8 30h14" stroke="currentColor"/></svg><span>Space for portal screenshots, with client details blurred.</span></div>
-    <div class="tags"><span>Experience Cloud</span><span>Sales process</span></div>
-   </article>
-   <article class="case">
-    <h3>Faster CPQ quoting through automation refactoring</h3>
-    <div class="meta">US contracting software company · Freelance · 2024 to 2025</div>
-    <ul>
-     <li>Refactored the automation behind quote creation and customisation, improving load times in Salesforce CPQ.</li>
-     <li><span class="draft">Add before and after load times if you have them</span></li>
-    </ul>
-    <div class="slot"><svg viewBox="0 0 56 42" aria-hidden="true"><rect x="1" y="1" width="54" height="40" rx="4" fill="none" stroke="currentColor"/><path d="M8 32h8V20H8zM24 32h8V12h-8zM40 32h8V26h-8z" fill="none" stroke="currentColor"/></svg><span>Space for a before and after chart or flow diagram.</span></div>
-    <div class="tags"><span>Salesforce CPQ</span><span>Flow</span><span>Performance</span></div>
-   </article>
-   <article class="case">
-    <h3>Guided selling: next best action at every stage</h3>
-    <div class="meta">German cyber security company · Freelance · 2025 to present</div>
-    <ul>
-     <li>Standardised the sales process so reps are guided to the next best action for each customer at each opportunity stage.</li>
-    </ul>
-    <div class="slot"><svg viewBox="0 0 56 42" aria-hidden="true"><rect x="1" y="1" width="54" height="40" rx="4" fill="none" stroke="currentColor"/><path d="M6 21h10l4-6h10l4 6h16" fill="none" stroke="currentColor"/><circle cx="16" cy="21" r="2.5" fill="currentColor"/><circle cx="34" cy="21" r="2.5" fill="currentColor"/></svg><span>Space for a stage map or guidance screenshot.</span></div>
-    <div class="tags"><span>Sales Cloud</span><span>Path and guidance</span><span>RevOps</span></div>
-   </article>
-   <article class="case">
-    <div class="big">7 territories</div>
-    <h3>Sales Cloud rollout for a travel company</h3>
-    <div class="meta">Secret Escapes · Salesforce Administrator · 2015 to 2017</div>
-    <ul>
-     <li>Rolled out Sales Cloud to 6 departments across 7 territories, about 500 users.</li>
-     <li>Built Visualforce pages, controllers and triggers, and connected Adobe Sign and ETL tools.</li>
-     <li>Trained teams in every territory and wrote the documentation.</li>
-    </ul>
-    <div class="tags"><span>Sales Cloud</span><span>Apex</span><span>Visualforce</span><span>Training</span></div>
-   </article>
-   <article class="case">
+   <article class="case" id="cs-ht" data-skills="stakeholders">
     <h3>Engineer recruiting app and a working Scrum intake</h3>
     <div class="meta">Hometree, home services · Salesforce Specialist · 2017 to 2018</div>
-    <ul>
-     <li>Built a custom app to recruit installation engineers at scale.</li>
-     <li>Built advanced automation in Flow and Process Builder on a new trigger framework.</li>
-     <li>Set up Scrum and a stakeholder process for incoming Salesforce requests.</li>
+    <ol class="pipe sm" aria-label="Recruiting process">
+     <li><b>Applications in</b></li><li><b>Stored securely</b></li><li><b>Hiring stages tracked</b></li><li><b>Improved after go-live</b></li>
+    </ol>
+    <ul class="lean">
+     <li>Partnered with the COO, BI lead and Ops team lead to design how installation engineers were recruited at scale.</li>
+     <li>Owned the data architecture and deliverables, then the rollout and improvements after go-live.</li>
+     <li>Introduced Scrum and a stakeholder intake for every Salesforce request.</li>
     </ul>
-    <div class="tags"><span>Custom apps</span><span>Apex</span><span>Flow</span><span>Scrum</span></div>
+    <div class="tags"><span>Exec stakeholders</span><span>Data architecture</span><span>Rollout</span><span>Scrum</span></div>
+   </article>
+   <article class="case" id="cs-se" data-skills="stakeholders rollout">
+    <h3>Sales Cloud rollout for a travel company</h3>
+    <div class="meta">Secret Escapes · Salesforce Administrator · 2015 to 2017</div>
+    <div class="bigstat"><div><b>200 → 750</b><span>users</span></div><div><b>7</b><span>territories</span></div><div><b>6</b><span>departments</span></div></div>
+    <ul class="lean">
+     <li>Rolled Sales Cloud out across every territory and department.</li>
+     <li>Trained the teams in each territory and wrote the documentation they worked from.</li>
+     <li>Rolled out a Trello ticketing system and standardised stakeholder meetings in the UK, then took that model to DACH, France, Italy, Spain, Benelux, the Nordics, the US and APAC.</li>
+    </ul>
+    <div class="tags"><span>Rollout and adoption</span><span>Training</span><span>Multi-country</span></div>
+   </article>
+  </div>
+  <div class="cases" data-t="tech" hidden>
+   <article class="case wide" id="cs-sched" data-skills="scoping ai rollout">
+    <h3>Smarter meeting allocation on Salesforce Scheduler</h3>
+    <div class="meta">Business mobile provider, Germany · Senior Consultant, sole developer · 2026 · Apex, Flow, LWC, Claude Code</div>
+    <p>A consultancy delivered the client's Scheduler setup two years ago. I now own it as sole developer, and I'm extending it in Apex so each meeting goes to the right sales agent, not just the next free one.</p>
+    <ol class="pipe" aria-label="How a booking is assigned">
+     <li><b>Who can take it</b><span>Right skill and territory, no absence at that time</span></li>
+     <li><b>Is there room</b><span>Planned overlaps: a slot can take a second meeting when the rules allow it</span></li>
+     <li><b>Who should take it</b><span>Meetings quota, meetings booked so far, confirmed vs unconfirmed, conversion rate</span></li>
+     <li><b>Logged</b><span>Every pick is saved with its reasons, so any decision can be explained</span></li>
+    </ol>
+    <div class="sched">
+     <div><h4>Overlaps by design</h4><div class="slots" aria-label="Example slots">
+      <div><time>10:00</time><span class="lane"><span class="m g">Green</span></span><small>full</small></div>
+      <div><time>11:00</time><span class="lane"><span class="m y">Yellow</span><span class="m y">Yellow</span></span><small>full, overlap allowed</small></div>
+      <div><time>12:00</time><span class="lane"><span class="m y">Yellow</span><span class="free"></span></span><small>room for one more</small></div>
+     </div><div class="legend"><span><i style="background:#7fd19b"></i>Green: takes the whole slot</span><span><i style="background:#f4d35e"></i>Yellow: two can share a slot</span></div></div>
+     <div><h4>Switched on safely</h4><div class="modes">
+      <div><b>Off</b>Today's logic, unchanged</div>
+      <div class="on"><b>Shadow</b>Today's logic still picks. The new rules log what they would pick, side by side.</div>
+      <div><b>Live</b>The new rules pick, with a fallback to today's logic</div>
+     </div></div>
+    </div>
+    <h4 class="sub">How I build it with Claude Code</h4>
+    <ol class="pipe dev" aria-label="Development workflow">
+     <li><b>Rule book</b><span>Every rule numbered, with its source and the test that proves it</span></li>
+     <li><b>Tests first</b><span>Apex tests written before the code they check</span></li>
+     <li><b>Skeptic and reviewer</b><span>A skeptic agent challenges the plan and hunts for wrong assumptions. A code-review agent checks each change.</span></li>
+    </ol>
+    <ul class="lean">
+     <li>Worked in Git on a feature branch, committed phase by phase, with an open log of assumptions for the client to confirm.</li>
+     <li>Wrote a technical reference so the client's admins can run and debug it.</li>
+    </ul>
+    <div class="tags"><span>Ownership</span><span>Salesforce Scheduler</span><span>Apex</span><span>Test-first</span><span>Claude Code</span><span>Agent review</span></div>
+   </article>
+
+   <article class="case wide" id="cs-flow" data-skills="build">
+    <h3>One screen flow for every new lead: 4x more leads per sales rep</h3>
+    <div class="meta">Hometree, home services · Salesforce Specialist · 2018</div>
+    <p>Reps logged each new lead in 15 steps across the lead, task, event and email, which took 15 to 25 minutes. I replaced that with one Lightning screen flow.</p>
+    <div class="comm" data-src="img/leadflow/01-before,img/leadflow/02-flow,img/leadflow/03-result">
+     <div class="ct" role="tablist"><button type="button" role="tab" aria-selected="true" data-i="0"><span>1</span>Before</button><button type="button" role="tab" aria-selected="false" data-i="1"><span>2</span>After: one flow</button><button type="button" role="tab" aria-selected="false" data-i="2"><span>3</span>The result</button></div>
+     <div class="cbody">
+      <div class="cv" style="aspect-ratio:1280/676"><video muted playsinline preload="metadata" poster="img/leadflow/01-before.jpg" src="img/leadflow/01-before.mp4" aria-label="Screen recording of creating a lead in Salesforce"></video></div>
+      <div class="ctext"><div class="cp" data-i="0"><h4>Before: 15 manual steps</h4><ul><li>The rep created the lead, then a task, an event and the confirmation email, one by one.</li><li>Required fields were easy to miss, and every record meant another screen.</li><li>Shown at 4x speed.</li></ul></div><div class="cp" data-i="1" hidden><h4>After: one guided flow</h4><ul><li>Launched from the utility bar on any page, mid-call.</li><li>Guides the rep through lead, technical and marketing details, then books the engineer call.</li><li>Drafts the confirmation email for the rep to check.</li><li>Shown at 2.5x speed.</li></ul></div><div class="cp" data-i="2" hidden><h4>The result</h4><ul><li>The lead, the engineer call and the confirmation email are all created in one go.</li><li>For urgent leads, the engineering team is tagged in Chatter.</li></ul></div>
+       <div class="out"><b>Outcomes</b><ul><li>4 times more leads processed per rep per day</li><li>Call plus data entry cut to 5 to 10 minutes</li><li>Better adoption and data quality, and faster onboarding for new reps</li></ul></div>
+      </div>
+     </div>
+     <p class="note">Recorded in a demo org for my talk at Czech Dreamin' 2019 in Prague. The email address is blurred.</p>
+    </div>
+    <div class="tags"><span>Lightning Flow</span><span>Sales process</span><span>Adoption</span><span>Conference talk</span></div>
    </article>
   </div>
   <p class="note">Freelance clients are described by industry and country only, until each client agrees to be named.</p>
@@ -247,9 +492,9 @@ footer{font-size:14px;color:var(--mute);padding:24px max(5vw,16px)}
  <div class="wrap certs">
   <div>
    <h2>17x Salesforce certified</h2>
-   <p>17 certifications, all active and maintained, from Administrator in 2016 to Identity and Access Management Architect in 2026. Together they earn the System Architect and Application Architect credentials, marked below.</p>
+   <p>All active and maintained, from Administrator in 2016 to Identity and Access Management Architect in 2026. Together they earn the System Architect and Application Architect credentials.</p>
   </div>
-  <div class="cert-list" id="certs"></div>
+  <div id="certs"></div>
  </div>
 </section>
 
@@ -278,53 +523,80 @@ footer{font-size:14px;color:var(--mute);padding:24px max(5vw,16px)}
 <section class="band contact" id="contact">
  <div class="wrap">
   <div>
-   <h2>Let's work together</h2>
-   <p>Available for Salesforce architecture and consulting projects, remote across Europe and the US, and on site in the UK from February 2027.</p>
+   <h2>Let's talk</h2>
+   <p>Open to AI engagement and delivery lead roles, and to Salesforce architecture work. Remote across Europe and the US, and on site in the UK from February 2027.</p>
   </div>
   <div>
-   <div class="btns"><a class="btn" href="https://www.linkedin.com/in/mihaelamuresan/" rel="noopener noreferrer">Connect on LinkedIn</a><a class="btn ghost" href="mailto:mihaela@vectorial.io">Email me</a></div>
+   <div class="btns"><a class="btn" href="https://www.linkedin.com/in/mihaelamuresan/" rel="noopener noreferrer">Connect on LinkedIn</a><a class="btn ghost" href="mailto:mihaela@vectorial.io">Email me</a><a class="btn ghost" href="Mihaela-Muresan-CV.pdf" download>Download CV (PDF)</a></div>
    <p class="note">mihaela@vectorial.io · linkedin.com/in/mihaelamuresan</p>
   </div>
  </div>
 </section>
+<div class="lb" id="lb" role="dialog" aria-label="Enlarged screen"><img id="lbi" alt=""></div>
 <footer><div class="wrap">© 2026 Mihaela Muresan. No tracking, no cookies.</div></footer>
 
 <script>
 {
 const START=2015.75, END=2027;
 const roles=[
- {who:"Secret Escapes",sub:"Administrator",a:2015.75,b:2017.67},
- {who:"Hometree",sub:"Specialist",a:2017.67,b:2018.25},
- {who:"Empaua",sub:"Consultant",a:2018.25,b:2019.25},
+ {who:"Secret Escapes",sub:"Administrator",a:2015.75,b:2017.67,lab:"200 → 750 users, 7 territories"},
+ {who:"Hometree",sub:"Specialist",a:2017.67,b:2018.25,lab:"4 teams, from requirements to support"},
+ {who:"Empaua",sub:"Consultant",a:2018.25,b:2019.25,lab:"SOWs, estimates, on client budget"},
  {who:"Eigensonne",sub:"Solution Architect",a:2019.33,b:2024.25,lab:"50 → 450 users"},
- {who:"Freelance",sub:"Consultant",a:2024.33,b:2025.17,gap:[2025.17,2025.58],gl:"Maternity leave",c:2025.58,d:2026.95}
+ {who:"Freelance",sub:"Senior Consultant",labl:1,lab:"3 Claude Code builds",a:2024.33,b:2025.17,gap:[2025.17,2025.58],gl:"Maternity leave",c:2025.58,d:2026.95}
 ];
 const pct=x=>((x-START)/(END-START)*100).toFixed(2);
 const w=(a,b)=>((b-a)/(END-START)*100).toFixed(2);
 const ticks=[];for(let y=2016;y<=2026;y++)ticks.push(y);
 const tk=ticks.map(y=>`<i class="tick" style="left:${pct(y)}%"></i>`).join('');
-document.getElementById('gantt').innerHTML=roles.map(r=>`<div class="g-row"><div class="who">${r.who}<small>${r.sub}</small></div><div class="track">${tk}<span class="bar" style="left:${pct(r.a)}%;width:${w(r.a,r.b)}%">${r.lab?`<span class="lab">${r.lab}</span>`:''}</span>${r.gap?`<span class="bar gap" title="${r.gl}" style="left:${pct(r.gap[0])}%;width:${w(r.gap[0],r.gap[1])}%"></span><span class="bar" style="left:${pct(r.c)}%;width:${w(r.c,r.d)}%"></span>`:''}</div></div>`).join('');
+document.getElementById('gantt').innerHTML=roles.map(r=>`<a class="g-row" href="#xp-${({"Freelance":0,"Eigensonne":1,"Empaua":2,"Hometree":3,"Secret Escapes":4})[r.who]}" aria-label="${r.who}, ${r.sub}: see in Experience"><div class="who">${r.who}<small>${r.sub}</small>${r.lab?`<em class="wl">${r.lab}</em>`:''}</div><div class="track">${tk}<span class="bar" style="left:${pct(r.a)}%;width:${w(r.a,r.b)}%">${r.lab?`<span class="lab${r.labl?' l':''}">${r.lab}</span>`:''}</span>${r.gap?`<span class="bar gap" title="${r.gl}" style="left:${pct(r.gap[0])}%;width:${w(r.gap[0],r.gap[1])}%"></span><span class="bar" style="left:${pct(r.c)}%;width:${w(r.c,r.d)}%"></span>`:''}</div></a>`).join('');
 const axis=document.getElementById('axis');
 const drawAxis=()=>{const step=axis.clientWidth<420?2:1;axis.innerHTML=ticks.filter((y,i)=>i%step===0).map(y=>`<span style="left:${pct(y)}%">${axis.clientWidth<420?"'"+String(y).slice(2):y}</span>`).join('')};
 const ro=new ResizeObserver(drawAxis);ro.observe(axis);
 
 const xp=[
- {when:"May 2024 to Feb 2025, Aug 2025 to present",t:"Salesforce Consultant, freelance",co:"Remote · SaaS, RevOps, FinTech and property management clients in the EU and US",b:["Guided sales process with next best action per opportunity stage for a German cyber security company","Customer portal that digitised the early sales process and cut average time to close for a German SaaS company","Automation refactoring that sped up CPQ quote creation for a US contracting software company"]},
- {when:"May 2019 to Apr 2024",t:"Salesforce Solution Architect",co:"Eigensonne · Berlin and remote",b:["Grew the org from 50 to 450 users across every customer-facing department","Built and led a team of 9 admins and 2 developers","Implemented Account Engagement, Sales Cloud, Service Cloud, customer and partner portals and Field Service, integrated with Dynamics 365, Heroku and internal tools"]},
- {when:"Apr 2018 to Apr 2019",t:"Salesforce Consultant",co:"Empaua · Berlin",b:["Ran two Berlin implementations from kickoff to go-live","Tech lead, project manager and hands-on builder across client projects"]},
- {when:"Sep 2017 to Apr 2018",t:"Salesforce Specialist",co:"Hometree · London",b:["Advanced automation in Flow and Process Builder, plus a trigger framework for existing triggers","Custom recruiting app for installation engineers and a Visualforce order tracker for Operations","Introduced Scrum and a stakeholder intake for Salesforce requests"]},
- {when:"Oct 2015 to Sep 2017",t:"Salesforce Administrator",co:"Secret Escapes · London",b:["Rolled out Sales Cloud to 6 departments in 7 territories, about 500 users","Visualforce pages, controllers and triggers; Adobe Sign and ETL integrations","Training and documentation for every territory"]}
+ {when:"May 2024 to Feb 2025, Aug 2025 to present",t:"Senior Salesforce Consultant, freelance",co:"Remote · SaaS, RevOps, FinTech and property management clients in the EU and US",b:[["Customer needs-analysis portal for a German business mobile provider, launched in 2025 and redesigned with Claude Code in 2026","cs-bcs"],["Extended Salesforce Scheduler for the same client: rules-based meeting allocation, built test-first with Claude Code","cs-sched"],["Customised post-call to-do lists for Candybox CRM Solutions, built with Claude Code","cs-cbox"],"Guided sales process with next best action per opportunity stage for a German cyber security company","Customer portal that digitised the early sales process and cut average time to close for a German SaaS company","Automation refactoring that sped up CPQ quote creation for a US contracting software company"]},
+ {when:"May 2019 to Apr 2024",t:"Salesforce Solution Architect",co:"Eigensonne · Berlin and remote",b:[["Grew the org from 50 to 450 users across every customer-facing department","cs-es"],"Built and led a team of 9 admins and 2 developers",["Implemented Account Engagement, Sales Cloud, Service Cloud, customer and partner portals and Field Service, integrated with Dynamics 365, Heroku and internal tools","cs-comm"]]},
+ {when:"Apr 2018 to Apr 2019",t:"Salesforce Consultant",co:"Empaua · Berlin",b:["Ran two Salesforce greenfield implementations from kickoff to go-live","Primary point of contact for clients","Gathered, documented and validated functional and technical requirements with clients","Estimated the work, wrote project plans, collected client deliverables, and decided which parts to build myself and which to hand to the team","Tech lead, project manager and hands-on builder across client projects"]},
+ {when:"Sep 2017 to Apr 2018",t:"Salesforce Specialist",co:"Hometree · London",b:[["Advanced automation in Flow, Process Builder and Apex triggers","cs-flow"],["Custom recruiting app for installation engineers and a Visualforce order tracker for Operations","cs-ht"],"Introduced Scrum and a stakeholder intake for Salesforce requests"]},
+ {when:"Oct 2015 to Sep 2017",t:"Salesforce Administrator",co:"Secret Escapes · London",b:[["Rolled out Sales Cloud to 6 departments in 7 territories, growing from 200 to 750 users","cs-se"],"Visualforce pages, controllers and triggers; Adobe Sign and ETL integrations","Training and documentation for every territory"]}
 ];
-document.getElementById('xp').innerHTML=xp.map(x=>`<div class="xp"><div class="when">${x.when}</div><div><h3>${x.t}</h3><div class="co">${x.co}</div><ul>${x.b.map(i=>`<li>${i}</li>`).join('')}</ul></div></div>`).join('');
+document.getElementById('xp').innerHTML=xp.map((x,n)=>`<div class="xp" id="xp-${n}"><div class="when">${x.when}</div><div><h3>${x.t}</h3><div class="co">${x.co}</div>${x.lede?`<p class="lede">${x.lede}</p>`:''}<ul>${x.b.map(i=>Array.isArray(i)?`<li>${i[0]}<a class="cs" href="#${i[1]}" data-cs="${i[1]}" title="See the case study" aria-label="See the case study"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 6.5v13" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></li>`:`<li>${i}</li>`).join('')}</ul></div></div>`).join('');
+let curT='lead';const sks=document.querySelectorAll('.skills button'),fn=document.getElementById('filtnote'),ctl=document.querySelector('.ctabs');
+const clearF=()=>{sks.forEach(b=>b.setAttribute('aria-pressed','false'));document.querySelectorAll('.case[data-skills]').forEach(a=>a.hidden=false);fn.hidden=true;ctl.classList.remove('off')};
+const ctab=t=>{curT=t;clearF();document.querySelectorAll('.ctabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));document.querySelectorAll('.cases[data-t]').forEach(c=>c.hidden=c.dataset.t!==t)};
+sks.forEach(b=>{const k=b.dataset.k,n=document.querySelectorAll(`.case[data-skills~="${k}"]`).length;b.insertAdjacentHTML('beforeend',`<b>${n}</b>`);b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>{if(b.getAttribute('aria-pressed')==='true'){ctab(curT);return}
+sks.forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));ctl.classList.add('off');document.querySelectorAll('.cases[data-t]').forEach(c=>c.hidden=false);document.querySelectorAll('.case[data-skills]').forEach(a=>a.hidden=!a.dataset.skills.split(' ').includes(k));fn.textContent=`Showing ${n} case studies from both tabs. Click the chip again, or a tab, to see them all.`;fn.hidden=false;const f=document.querySelector('.case[data-skills]:not([hidden])');if(f){f.classList.remove('flash');void f.offsetWidth;f.classList.add('flash')}})});document.querySelectorAll('.ctabs button').forEach(b=>b.addEventListener('click',()=>ctab(b.dataset.t)));document.addEventListener('click',e=>{const a=e.target.closest('a.cs');if(!a)return;const el=document.getElementById(a.dataset.cs);if(!el)return;e.preventDefault();ctab(el.closest('.cases').dataset.t);el.scrollIntoView({behavior:'smooth',block:'start'});history.replaceState(null,'','#'+el.id);el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')});
 
 const groups=[
  {h:"Architect",c:[["System Architect (credential)",2026],["Platform Identity and Access Management Architect",2026],["Platform Integration Architect",2024],["Platform Development Lifecycle and Deployment Architect",2023],["Application Architect (credential)",2020],["Platform Sharing and Visibility Architect",2020],["Platform Data Architect",2020]]},
  {h:"Agentforce and consulting",c:[["Agentforce Specialist",2025],["CRM Analytics and Einstein Discovery Consultant",2020],["Agentforce Field Service and Operations Consultant",2018],["Experience Cloud Consultant",2018],["Agentforce Service Consultant",2017],["Agentforce Sales Consultant",2017]]},
  {h:"Platform and product",c:[["Marketing Cloud Account Engagement Specialist",2019],["CPQ Administrator",2019],["Platform Developer",2017],["Platform Administrator II",2017],["Platform App Builder",2016],["Platform Administrator",2016]]},
- {h:"In progress",next:1,c:[["Claude Certified Associate, Foundations","Studying"]]}
+ {h:"Working towards: Claude by Anthropic",next:1,c:[["Claude Certified Associate, Foundations","Studying"],["Claude Certified Developer, Foundations","Studying"]]}
 ];
-document.getElementById('certs').innerHTML=groups.map(g=>`<div class="cgroup"><h3>${g.h}</h3><ul>${g.c.map(([n,y])=>`<li${g.next?' class="next"':''}><span>${n}</span><span>${y}</span></li>`).join('')}</ul></div>`).join('');
+const cg=g=>`<div class="cgroup"><h3>${g.h}</h3><ul>${g.c.map(([n,y])=>`<li${g.next?' class="next"':''}><span>${n}</span><span>${y}</span></li>`).join('')}</ul></div>`;const sf=groups.filter(g=>!g.next),nx=groups.filter(g=>g.next);
+document.getElementById('certs').innerHTML=nx.map(cg).join('')+`<div class="ccount">${sf.map(g=>`<div><b>${g.c.length}</b><span>${g.h}</span></div>`).join('')}</div><details class="call"><summary>Show all ${sf.reduce((t,g)=>t+g.c.length,0)} certifications</summary><div class="cert-list">${sf.map(cg).join('')}</div></details>`;
+const wk=document.getElementById('walk'),wp=document.getElementById('wpos');
+if(wk){const n=wk.children.length;const cur=()=>Math.round(wk.scrollLeft/(wk.clientWidth+16));const go=i=>{i=Math.max(0,Math.min(n-1,i));wk.children[i].scrollIntoView({behavior:'smooth',block:'nearest',inline:'start'})};
+document.getElementById('wprev').addEventListener('click',()=>go(cur()-1));document.getElementById('wnext').addEventListener('click',()=>go(cur()+1));
+wk.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();go(cur()-1)}if(e.key==='ArrowRight'){e.preventDefault();go(cur()+1)}});
+wk.addEventListener('scroll',()=>{wp.textContent=(cur()+1)+' / '+n},{passive:true});}
+const lb=document.getElementById('lb'),lbi=document.getElementById('lbi');
+document.addEventListener('click',e=>{const z=e.target.closest('.zoom');if(z){lbi.src=z.dataset.src;lbi.alt=z.querySelector('img').alt;lb.classList.add('on')}else if(e.target.closest('#lb')){lb.classList.remove('on')}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
 }
+
+document.querySelectorAll('.stack').forEach(f=>{f.querySelectorAll('.vt button').forEach(b=>b.addEventListener('click',()=>{f.querySelectorAll('.vt button').forEach(x=>x.setAttribute('aria-selected',x===b));f.querySelectorAll('.view').forEach(v=>v.hidden=v.dataset.v!==b.dataset.v)}));
+const side=e=>{const t=e.target.closest('[data-tip]');if(!t)return;const r=t.getBoundingClientRect(),fr=f.getBoundingClientRect();t.classList.toggle('tr',r.left+260>fr.right)};f.addEventListener('mouseover',side);f.addEventListener('focusin',side)});
+
+document.querySelectorAll('.comm[data-src]').forEach(c=>{const v=c.querySelector('video'),cv=v.parentElement,src=c.dataset.src.split(',');let i=0;
+const show=(n,play)=>{i=(n+src.length)%src.length;c.querySelectorAll('.ct button').forEach(b=>b.setAttribute('aria-selected',+b.dataset.i===i));c.querySelectorAll('.cp').forEach(p=>p.hidden=+p.dataset.i!==i);v.poster=src[i]+'.jpg';v.src=src[i]+'.mp4';cv.style.setProperty('--p','0%');if(play)v.play().catch(()=>{})};
+c.querySelectorAll('.ct button').forEach(b=>b.addEventListener('click',()=>show(+b.dataset.i,true)));
+v.addEventListener('ended',()=>show(i+1,true));v.addEventListener('timeupdate',()=>{if(v.duration)cv.style.setProperty('--p',(v.currentTime/v.duration*100)+'%')});
+v.addEventListener('click',()=>v.paused?v.play():v.pause());
+if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){v.controls=true;return}
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!e.target.closest('[hidden]')){v.play().catch(()=>{})}else v.pause()}),{threshold:.4}).observe(v)});
+document.querySelectorAll('a.g-row').forEach(a=>a.addEventListener('click',()=>{const el=document.querySelector(a.getAttribute('href'));if(el){el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}}));
 </script>
 </body>
 </html>
