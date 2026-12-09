@@ -130,8 +130,7 @@ nav a:hover,nav a:focus-visible{opacity:1;text-decoration:underline}
 .skills button{font:inherit;font-size:14px;font-weight:500;padding:5px 12px;border-radius:999px;border:1px dashed var(--accent);background:transparent;color:var(--accent);cursor:pointer}
 .skills button b{font-weight:600;margin-left:6px;opacity:.7}
 .skills button[aria-pressed=true]{background:var(--accent);border-style:solid;color:var(--bg)}
-.skills button[aria-pressed=true]::after{content:" ×"}
-.ctabs.off button[aria-selected]{background:var(--bg);border-color:var(--line);color:var(--ink)}
+.skills button[aria-pressed=true]:not([data-k=all])::after{content:" ×"}
 .filtnote{font-size:14px;color:var(--mute);margin:-6px 0 14px}
 .case,.xp{scroll-margin-top:72px}
 a.g-row{color:inherit;text-decoration:none;border-radius:6px;transition:background .15s}
@@ -184,9 +183,6 @@ details.call .cert-list{margin-top:14px}
 @media(max-width:800px){.sched{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.modes,.pipe.dev{grid-template-columns:minmax(0,1fr)}}
 
-.ctabs{display:flex;flex-wrap:wrap;gap:6px;margin:-8px 0 20px}
-.ctabs button{font:inherit;font-size:15px;font-weight:500;padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
-.ctabs button[aria-selected=true]{background:var(--ultra);border-color:var(--ultra);color:#fff}
 .case ul.lean{columns:auto}
 .pipe{list-style:none;margin:4px 0 6px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;counter-reset:p}
 .pipe li{position:relative;counter-increment:p;background:var(--soft);border-radius:10px;padding:12px 14px 12px 14px;display:flex;flex-direction:column;gap:2px}
@@ -265,12 +261,9 @@ footer{font-size:14px;color:var(--mute);padding:24px max(5vw,16px)}
 @media(max-width:860px){.hero .top,.certs,.contact .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.cols,.tl,.panes{grid-template-columns:minmax(0,1fr)}.pane.none{display:none}.cases,.two{grid-template-columns:minmax(0,1fr)}.xp{grid-template-columns:minmax(0,1fr)}.g-row{grid-template-columns:minmax(0,1fr);gap:4px}.axis{margin-left:0}nav .links{flex-wrap:nowrap;overflow-x:auto;gap:18px;width:100%;scrollbar-width:none}nav .links a{font-size:14px;padding:4px 0;white-space:nowrap}nav b{font-size:18px}.bar .lab{display:none}.g-row .who .wl{display:block;font-style:normal;font-size:13px;font-weight:600;margin-top:2px}}
 
-.ctabs{gap:28px;margin:-4px 0 14px;border-bottom:1px solid var(--line)}
-.ctabs button,.ctabs button[aria-selected=true]{background:none;border:0;border-bottom:2px solid transparent;border-radius:0;padding:10px 0;margin-bottom:-1px;font-size:17px;color:var(--mute)}
-.ctabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--accent);font-weight:600}
-.ctabs.off button[aria-selected]{color:var(--mute);border-bottom-color:transparent;font-weight:500;background:none}
-.skills{margin:0 0 18px}
-.skills button{border:0;background:var(--soft);font-size:13px;padding:5px 12px}
+.skills{margin:0 0 22px;gap:8px}
+.skills>span{flex-basis:100%;margin:0 0 2px}
+.skills button{border:0;background:var(--soft);font-size:14px;padding:7px 14px}
 
 .tiles.roles{grid-template-columns:repeat(3,minmax(0,1fr))}
 .tiles .r{font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--accent)}
@@ -310,11 +303,10 @@ footer{font-size:14px;color:var(--mute);padding:24px max(5vw,16px)}
 <section class="band" id="work">
  <div class="wrap">
   <h2>Case studies</h2>
-    <div class="ctabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-t="lead">Delivery and ownership</button><button type="button" role="tab" aria-selected="false" data-t="tech">Technical builds</button></div>
-  <div class="skills" role="group" aria-label="Show case studies by skill"><span>Filter by</span><button type="button" data-k="scoping">Discovery and scoping</button><button type="button" data-k="stakeholders">Stakeholder management</button><button type="button" data-k="rollout">Implementation and delivery</button><button type="button" data-k="ai">AI delivery</button></div>
+  <div class="skills" role="group" aria-label="Show case studies by skill"><span>Filter by</span><button type="button" data-k="all" aria-pressed="true">All</button><button type="button" data-k="scoping">Discovery and scoping</button><button type="button" data-k="stakeholders">Stakeholder management</button><button type="button" data-k="rollout">Implementation and delivery</button><button type="button" data-k="ai">AI delivery</button><button type="button" data-k="tech">Technical delivery</button></div>
   <p class="filtnote" id="filtnote" hidden></p>
-  <div class="cases" data-t="lead">
-   <article class="case wide" id="cs-bcs" data-skills="scoping stakeholders ai">
+  <div class="cases">
+   <article class="case wide" id="cs-bcs" data-skills="scoping stakeholders ai tech">
     <h3>Customer portal redesign with Claude Code</h3>
     <div class="meta">Business mobile provider, Germany · Senior Consultant</div>
     <div class="tl" aria-label="Project timeline"><div><b>Feb 2025</b><span>v1 built and rolled out by me: an Experience Cloud site running a Screen Flow</span></div><div><b>Aug 2026</b><span>v2 redesign delivered in 4 weeks with an external UI/UX designer (Figma) and Claude Code</span></div></div>
@@ -330,35 +322,8 @@ footer{font-size:14px;color:var(--mute);padding:24px max(5vw,16px)}
     <p class="note">Screens shown in German as built. Client branding and test data are blurred.</p>
     <div class="tags"><span>End-to-end ownership</span><span>Scoping</span><span>Repeat client</span><span>AI-enabled delivery</span><span>Experience Cloud</span><span>Claude Code</span></div>
    </article>
-   <article class="case wide" id="cs-es" data-skills="scoping stakeholders rollout">
-    <h3>Leading the company-wide Salesforce rollout and digitisation of the whole value chain</h3>
-    <div class="meta">Eigensonne, solar energy · Solution Architect · 2019 to 2024</div>
-    <ul class="lean">
-     <li>Accountable for rolling Salesforce out to every department, from marketing to finance: 50 → 450 users.</li>
-     <li>Built and led a team of 9 admins and 2 developers.</li>
-     <li>Shaped the tech roadmap with product managers and brought every tool below onto one platform.</li>
-    </ul>
-    <figure class="diagram stack" aria-label="Salesforce landscape at Eigensonne">
-     <div class="vt" role="tablist"><button type="button" role="tab" aria-selected="true" data-v="layers">By layer</button><button type="button" role="tab" aria-selected="false" data-v="journey">Lead's journey</button><span class="hint">Hover or tap a tool to see how we used it</span></div>
-     <div class="view" data-v="layers">
-     <div class="ly"><span class="lt">Who logs in</span><div class="lc"><span class="ch u" tabindex="0" data-tip="Sales partners who sold on our behalf and tracked their leads in the partner portal.">Partners</span><span class="ch u" tabindex="0" data-tip="Homeowners who followed their project and documents in the customer portal.">Customers</span><span class="ch u" tabindex="0" data-tip="Installers who received and completed their jobs through Field Service.">Craftsmen</span></div></div>
-     <div class="ly"><span class="lt">Salesforce clouds</span><div class="lc"><span class="ch sf" tabindex="0" data-tip="Customer support: cases, requests and after-sales service.">Service Cloud</span><span class="ch sf" tabindex="0" data-tip="Marketing campaigns, emails and lead nurturing.">Account Engagement<small>Pardot</small></span><span class="ch sf" tabindex="0" data-tip="Partner and customer portals on top of Salesforce data.">Experience Cloud<small>partner and customer portals</small></span><span class="ch sf" tabindex="0" data-tip="Hosted our custom-built apps, including the Solar Designer, so customers, craftsmen and planners could manage installations in one place.">Heroku</span><span class="ch sf" tabindex="0" data-tip="Scheduling and dispatching craftsmen for installations.">Field Service<small>for craftsmen</small></span></div></div>
-     <div class="ly core"><span class="lt">Core</span><div class="lc"><span class="base" tabindex="0" data-tip="Leads, opportunities, customers and projects. Every other tool reads from or writes to it.">Sales Cloud<small>the base layer every team and tool connects to</small></span><span class="ch bk" tabindex="0" data-tip="Automated backups of all Salesforce data.">Own<small>backup</small></span></div></div>
-     <div class="ly"><span class="lt">Integrations</span><div class="lc grp">
-      <div><em>Automation</em><span class="ch fl" tabindex="0" data-tip="Connected many of these tools to each other and to Salesforce without custom code.">Zapier <i>→</i> Slack</span></div>
-      <div><em>Sales and calls</em><span class="ch" tabindex="0" data-tip="Customers booked their own appointments, logged in Salesforce.">Calendly</span><span class="ch" tabindex="0" data-tip="Phone calls, with call logs attached to the Salesforce record.">Aircall</span><span class="ch" tabindex="0" data-tip="Video sales meetings with customers.">Demodesk</span><span class="ch" tabindex="0" data-tip="Synced sales emails into Salesforce automatically.">Match My Email</span><span class="ch" tabindex="0" data-tip="Customer conversations on WhatsApp, logged in Salesforce.">WhatsApp via Twilio</span></div>
-      <div><em>Login</em><span class="ch" tabindex="0" data-tip="Secure login for the partner and customer portals.">Auth0</span></div>
-      <div><em>Planning</em><span class="ch" tabindex="0" data-tip="Our custom-built app where the planning team designed the panel and battery installation for each property.">Solar designer</span></div>
-      <div><em>Documents</em><span class="ch fl" tabindex="0" data-tip="Stored project documents in Amazon S3, linked to Salesforce records.">DocuVault <i>→</i> Amazon S3</span><span class="ch" tabindex="0" data-tip="E-signatures for customer contracts.">DocuSign</span></div>
-      <div><em>People</em><span class="ch" tabindex="0" data-tip="Holidays and days off, fed automatically to other systems for planning.">Personio</span></div>
-     </div></div>
-    </div>
-     <div class="view" data-v="journey" hidden><ol class="jr"><li><b><span>1</span>Attract</b><p>Marketing and lead capture</p><div class="lc"><span class="ch sf" tabindex="0" data-tip="Marketing campaigns, emails and lead nurturing.">Account Engagement</span><span class="ch" tabindex="0" data-tip="Connected many of these tools to each other and to Salesforce without custom code.">Zapier</span><span class="ch sf" tabindex="0" data-tip="Partner and customer portals on top of Salesforce data.">Experience Cloud<small>partner portal</small></span></div></li><li><b><span>2</span>Sell</b><p>Calls, meetings and follow-up</p><div class="lc"><span class="ch base2" tabindex="0" data-tip="Leads, opportunities, customers and projects. Every other tool reads from or writes to it.">Sales Cloud</span><span class="ch" tabindex="0" data-tip="Customers booked their own appointments, logged in Salesforce.">Calendly</span><span class="ch" tabindex="0" data-tip="Phone calls, with call logs attached to the Salesforce record.">Aircall</span><span class="ch" tabindex="0" data-tip="Video sales meetings with customers.">Demodesk</span><span class="ch" tabindex="0" data-tip="Customer conversations on WhatsApp, logged in Salesforce.">WhatsApp via Twilio</span><span class="ch" tabindex="0" data-tip="Synced sales emails into Salesforce automatically.">Match My Email</span></div></li><li><b><span>3</span>Plan</b><p>Designing each installation</p><div class="lc"><span class="ch" tabindex="0" data-tip="Our custom-built app where the planning team designed the panel and battery installation for each property.">Solar designer</span><span class="ch sf" tabindex="0" data-tip="Hosted our custom-built apps, including the Solar Designer, so customers, craftsmen and planners could manage installations in one place.">Heroku</span></div></li><li><b><span>4</span>Sign</b><p>Contracts and documents</p><div class="lc"><span class="ch" tabindex="0" data-tip="E-signatures for customer contracts.">DocuSign</span><span class="ch" tabindex="0" data-tip="Stored project documents in Amazon S3, linked to Salesforce records.">DocuVault</span></div></li><li><b><span>5</span>Install</b><p>Scheduling the craftsmen</p><div class="lc"><span class="ch sf" tabindex="0" data-tip="Scheduling and dispatching craftsmen for installations.">Field Service</span><span class="ch" tabindex="0" data-tip="Holidays and days off, fed automatically to other systems for planning.">Personio</span></div></li><li><b><span>6</span>Support</b><p>After-sales care</p><div class="lc"><span class="ch sf" tabindex="0" data-tip="Customer support: cases, requests and after-sales service.">Service Cloud</span><span class="ch sf" tabindex="0" data-tip="Partner and customer portals on top of Salesforce data.">Experience Cloud<small>customer portal</small></span><span class="ch" tabindex="0" data-tip="Secure login for the partner and customer portals.">Auth0</span></div></li></ol><p class="jnote">Sales Cloud holds the record from first touch to after-sales. Slack alerts and Own backups run across every stage.</p></div>
-     <figcaption>The Salesforce landscape at Eigensonne.</figcaption>
-    </figure>
-    <div class="tags"><span>Programme ownership</span><span>Team leadership</span><span>Roadmap</span><span>Rollout and adoption</span></div>
-   </article>
-   <article class="case wide" id="cs-cbox" data-skills="scoping rollout ai">
+
+   <article class="case wide" id="cs-cbox" data-skills="scoping rollout ai tech">
     <h3>Customised to-do lists for individual call attendees, built with Claude Code</h3>
     <div class="meta">Candybox CRM Solutions · Senior Consultant, sole developer and PM · May to July 2026 · live internally, customer rollout planned</div>
     <ol class="pipe" aria-label="How it works">
@@ -382,49 +347,8 @@ footer{font-size:14px;color:var(--mute);padding:24px max(5vw,16px)}
     </div>
     <div class="tags"><span>Product discovery</span><span>Solution design</span><span>Project management</span><span>AI-enabled delivery</span><span>Claude Code</span></div>
    </article>
-   <article class="case wide" id="cs-comm" data-skills="rollout">
-    <h3>Customer community for a solar energy company</h3>
-    <div class="meta">Eigensonne · Solution Architect · Experience Cloud</div>
-    <p>Customers saw their offers, savings and ROI, and signed online.</p>
-    <div class="comm" id="comm" data-src="img/community/01-login,img/community/02,img/community/03,img/community/04,img/community/05">
-     <div class="ct" role="tablist"><button type="button" role="tab" aria-selected="true" data-i="0"><span>1</span>Passwordless login</button><button type="button" role="tab" aria-selected="false" data-i="1"><span>2</span>Offers at a glance</button><button type="button" role="tab" aria-selected="false" data-i="2"><span>3</span>Return on investment</button><button type="button" role="tab" aria-selected="false" data-i="3"><span>4</span>Signing with DocuSign</button><button type="button" role="tab" aria-selected="false" data-i="4"><span>5</span>Sales notified</button></div>
-     <div class="cbody">
-      <div class="cv"><video id="cvid" muted playsinline preload="metadata" poster="img/community/01-login.jpg" src="img/community/01-login.mp4" aria-label="Screen recording of the customer portal"></video></div>
-      <div class="ctext"><div class="cp" data-i="0"><h4>Passwordless login</h4><ul><li>Customers got access automatically once their deal reached the offer stage.</li><li>No passwords: they logged in with a magic link or a one-time code sent to their email.</li></ul></div><div class="cp" data-i="1" hidden><h4>Offers at a glance</h4><ul><li>Every offer side by side as soon as they logged in.</li><li>Charts and figures on their savings, independence and CO₂.</li><li>Downloadable product sheets.</li></ul></div><div class="cp" data-i="2" hidden><h4>Return on investment</h4><ul><li>ROI charts generated for each offer.</li><li>Investment against return, year by year.</li><li>A photo rendering of the finished PV system on their own house.</li></ul></div><div class="cp" data-i="3" hidden><h4>Signing with DocuSign</h4><ul><li>Customers generated and signed their own contract through DocuSign.</li><li>Or they downloaded the PDF and signed it by hand.</li></ul></div><div class="cp" data-i="4" hidden><h4>Sales notified</h4><ul><li>Sales was notified automatically the moment a contract was signed, and the quote in Salesforce updated.</li></ul></div>
-       <div class="out"><b>Outcomes</b><div class="chips"><span>More transparency</span><span>Shorter offer calls</span><span>Faster decisions</span></div></div>
-      </div>
-     </div>
-     <p class="note">Recorded on a test account. Contact details are blurred. Each clip plays through, then moves on to the next step.</p>
-    </div>
-    <div class="tags"><span>Customer experience</span><span>Self-service</span><span>Experience Cloud</span><span>DocuSign</span></div>
-   </article>
-   <article class="case" id="cs-ht" data-skills="stakeholders">
-    <h3>Engineer recruiting app and a working Scrum intake</h3>
-    <div class="meta">Hometree, home services · Salesforce Specialist · 2017 to 2018</div>
-    <ol class="pipe sm" aria-label="Recruiting process">
-     <li><b>Applications in</b></li><li><b>Stored securely</b></li><li><b>Hiring stages tracked</b></li><li><b>Improved after go-live</b></li>
-    </ol>
-    <ul class="lean">
-     <li>Partnered with the COO, BI lead and Ops team lead to design how installation engineers were recruited at scale.</li>
-     <li>Owned the data architecture and deliverables, then the rollout and improvements after go-live.</li>
-     <li>Introduced Scrum and a stakeholder intake for every Salesforce request.</li>
-    </ul>
-    <div class="tags"><span>Exec stakeholders</span><span>Data architecture</span><span>Rollout</span><span>Scrum</span></div>
-   </article>
-   <article class="case" id="cs-se" data-skills="stakeholders rollout">
-    <h3>Sales Cloud rollout for a travel company</h3>
-    <div class="meta">Secret Escapes · Salesforce Administrator · 2015 to 2017</div>
-    <div class="bigstat"><div><b>200 → 750</b><span>users</span></div><div><b>7</b><span>territories</span></div><div><b>6</b><span>departments</span></div></div>
-    <ul class="lean">
-     <li>Rolled Sales Cloud out across every territory and department.</li>
-     <li>Trained the teams in each territory and wrote the documentation they worked from.</li>
-     <li>Rolled out a Trello ticketing system and standardised stakeholder meetings in the UK, then took that model to DACH, France, Italy, Spain, Benelux, the Nordics, the US and APAC.</li>
-    </ul>
-    <div class="tags"><span>Rollout and adoption</span><span>Training</span><span>Multi-country</span></div>
-   </article>
-  </div>
-  <div class="cases" data-t="tech" hidden>
-   <article class="case wide" id="cs-sched" data-skills="scoping ai rollout">
+
+   <article class="case wide" id="cs-sched" data-skills="scoping ai rollout tech">
     <h3>Smarter meeting allocation on Salesforce Scheduler</h3>
     <div class="meta">Business mobile provider, Germany · Senior Consultant, sole developer · 2026 · Apex, Flow, LWC, Claude Code</div>
     <p>A consultancy delivered the client's Scheduler setup two years ago. I now own it as sole developer, and I'm extending it in Apex so each meeting goes to the right sales agent, not just the next free one.</p>
@@ -459,7 +383,53 @@ footer{font-size:14px;color:var(--mute);padding:24px max(5vw,16px)}
     <div class="tags"><span>Ownership</span><span>Salesforce Scheduler</span><span>Apex</span><span>Test-first</span><span>Claude Code</span><span>Agent review</span></div>
    </article>
 
-   <article class="case wide" id="cs-flow" data-skills="build">
+   <article class="case wide" id="cs-es" data-skills="scoping stakeholders rollout">
+    <h3>Leading the company-wide Salesforce rollout and digitisation of the whole value chain</h3>
+    <div class="meta">Eigensonne, solar energy · Solution Architect · 2019 to 2024</div>
+    <ul class="lean">
+     <li>Accountable for rolling Salesforce out to every department, from marketing to finance: 50 → 450 users.</li>
+     <li>Built and led a team of 9 admins and 2 developers.</li>
+     <li>Shaped the tech roadmap with product managers and brought every tool below onto one platform.</li>
+    </ul>
+    <figure class="diagram stack" aria-label="Salesforce landscape at Eigensonne">
+     <div class="vt" role="tablist"><button type="button" role="tab" aria-selected="true" data-v="layers">By layer</button><button type="button" role="tab" aria-selected="false" data-v="journey">Lead's journey</button><span class="hint">Hover or tap a tool to see how we used it</span></div>
+     <div class="view" data-v="layers">
+     <div class="ly"><span class="lt">Who logs in</span><div class="lc"><span class="ch u" tabindex="0" data-tip="Sales partners who sold on our behalf and tracked their leads in the partner portal.">Partners</span><span class="ch u" tabindex="0" data-tip="Homeowners who followed their project and documents in the customer portal.">Customers</span><span class="ch u" tabindex="0" data-tip="Installers who received and completed their jobs through Field Service.">Craftsmen</span></div></div>
+     <div class="ly"><span class="lt">Salesforce clouds</span><div class="lc"><span class="ch sf" tabindex="0" data-tip="Customer support: cases, requests and after-sales service.">Service Cloud</span><span class="ch sf" tabindex="0" data-tip="Marketing campaigns, emails and lead nurturing.">Account Engagement<small>Pardot</small></span><span class="ch sf" tabindex="0" data-tip="Partner and customer portals on top of Salesforce data.">Experience Cloud<small>partner and customer portals</small></span><span class="ch sf" tabindex="0" data-tip="Hosted our custom-built apps, including the Solar Designer, so customers, craftsmen and planners could manage installations in one place.">Heroku</span><span class="ch sf" tabindex="0" data-tip="Scheduling and dispatching craftsmen for installations.">Field Service<small>for craftsmen</small></span></div></div>
+     <div class="ly core"><span class="lt">Core</span><div class="lc"><span class="base" tabindex="0" data-tip="Leads, opportunities, customers and projects. Every other tool reads from or writes to it.">Sales Cloud<small>the base layer every team and tool connects to</small></span><span class="ch bk" tabindex="0" data-tip="Automated backups of all Salesforce data.">Own<small>backup</small></span></div></div>
+     <div class="ly"><span class="lt">Integrations</span><div class="lc grp">
+      <div><em>Automation</em><span class="ch fl" tabindex="0" data-tip="Connected many of these tools to each other and to Salesforce without custom code.">Zapier <i>→</i> Slack</span></div>
+      <div><em>Sales and calls</em><span class="ch" tabindex="0" data-tip="Customers booked their own appointments, logged in Salesforce.">Calendly</span><span class="ch" tabindex="0" data-tip="Phone calls, with call logs attached to the Salesforce record.">Aircall</span><span class="ch" tabindex="0" data-tip="Video sales meetings with customers.">Demodesk</span><span class="ch" tabindex="0" data-tip="Synced sales emails into Salesforce automatically.">Match My Email</span><span class="ch" tabindex="0" data-tip="Customer conversations on WhatsApp, logged in Salesforce.">WhatsApp via Twilio</span></div>
+      <div><em>Login</em><span class="ch" tabindex="0" data-tip="Secure login for the partner and customer portals.">Auth0</span></div>
+      <div><em>Planning</em><span class="ch" tabindex="0" data-tip="Our custom-built app where the planning team designed the panel and battery installation for each property.">Solar designer</span></div>
+      <div><em>Documents</em><span class="ch fl" tabindex="0" data-tip="Stored project documents in Amazon S3, linked to Salesforce records.">DocuVault <i>→</i> Amazon S3</span><span class="ch" tabindex="0" data-tip="E-signatures for customer contracts.">DocuSign</span></div>
+      <div><em>People</em><span class="ch" tabindex="0" data-tip="Holidays and days off, fed automatically to other systems for planning.">Personio</span></div>
+     </div></div>
+    </div>
+     <div class="view" data-v="journey" hidden><ol class="jr"><li><b><span>1</span>Attract</b><p>Marketing and lead capture</p><div class="lc"><span class="ch sf" tabindex="0" data-tip="Marketing campaigns, emails and lead nurturing.">Account Engagement</span><span class="ch" tabindex="0" data-tip="Connected many of these tools to each other and to Salesforce without custom code.">Zapier</span><span class="ch sf" tabindex="0" data-tip="Partner and customer portals on top of Salesforce data.">Experience Cloud<small>partner portal</small></span></div></li><li><b><span>2</span>Sell</b><p>Calls, meetings and follow-up</p><div class="lc"><span class="ch base2" tabindex="0" data-tip="Leads, opportunities, customers and projects. Every other tool reads from or writes to it.">Sales Cloud</span><span class="ch" tabindex="0" data-tip="Customers booked their own appointments, logged in Salesforce.">Calendly</span><span class="ch" tabindex="0" data-tip="Phone calls, with call logs attached to the Salesforce record.">Aircall</span><span class="ch" tabindex="0" data-tip="Video sales meetings with customers.">Demodesk</span><span class="ch" tabindex="0" data-tip="Customer conversations on WhatsApp, logged in Salesforce.">WhatsApp via Twilio</span><span class="ch" tabindex="0" data-tip="Synced sales emails into Salesforce automatically.">Match My Email</span></div></li><li><b><span>3</span>Plan</b><p>Designing each installation</p><div class="lc"><span class="ch" tabindex="0" data-tip="Our custom-built app where the planning team designed the panel and battery installation for each property.">Solar designer</span><span class="ch sf" tabindex="0" data-tip="Hosted our custom-built apps, including the Solar Designer, so customers, craftsmen and planners could manage installations in one place.">Heroku</span></div></li><li><b><span>4</span>Sign</b><p>Contracts and documents</p><div class="lc"><span class="ch" tabindex="0" data-tip="E-signatures for customer contracts.">DocuSign</span><span class="ch" tabindex="0" data-tip="Stored project documents in Amazon S3, linked to Salesforce records.">DocuVault</span></div></li><li><b><span>5</span>Install</b><p>Scheduling the craftsmen</p><div class="lc"><span class="ch sf" tabindex="0" data-tip="Scheduling and dispatching craftsmen for installations.">Field Service</span><span class="ch" tabindex="0" data-tip="Holidays and days off, fed automatically to other systems for planning.">Personio</span></div></li><li><b><span>6</span>Support</b><p>After-sales care</p><div class="lc"><span class="ch sf" tabindex="0" data-tip="Customer support: cases, requests and after-sales service.">Service Cloud</span><span class="ch sf" tabindex="0" data-tip="Partner and customer portals on top of Salesforce data.">Experience Cloud<small>customer portal</small></span><span class="ch" tabindex="0" data-tip="Secure login for the partner and customer portals.">Auth0</span></div></li></ol><p class="jnote">Sales Cloud holds the record from first touch to after-sales. Slack alerts and Own backups run across every stage.</p></div>
+     <figcaption>The Salesforce landscape at Eigensonne.</figcaption>
+    </figure>
+    <div class="tags"><span>Programme ownership</span><span>Team leadership</span><span>Roadmap</span><span>Rollout and adoption</span></div>
+   </article>
+
+   <article class="case wide" id="cs-comm" data-skills="rollout">
+    <h3>Customer community for a solar energy company</h3>
+    <div class="meta">Eigensonne · Solution Architect · Experience Cloud</div>
+    <p>Customers saw their offers, savings and ROI, and signed online.</p>
+    <div class="comm" id="comm" data-src="img/community/01-login,img/community/02,img/community/03,img/community/04,img/community/05">
+     <div class="ct" role="tablist"><button type="button" role="tab" aria-selected="true" data-i="0"><span>1</span>Passwordless login</button><button type="button" role="tab" aria-selected="false" data-i="1"><span>2</span>Offers at a glance</button><button type="button" role="tab" aria-selected="false" data-i="2"><span>3</span>Return on investment</button><button type="button" role="tab" aria-selected="false" data-i="3"><span>4</span>Signing with DocuSign</button><button type="button" role="tab" aria-selected="false" data-i="4"><span>5</span>Sales notified</button></div>
+     <div class="cbody">
+      <div class="cv"><video id="cvid" muted playsinline preload="metadata" poster="img/community/01-login.jpg" src="img/community/01-login.mp4" aria-label="Screen recording of the customer portal"></video></div>
+      <div class="ctext"><div class="cp" data-i="0"><h4>Passwordless login</h4><ul><li>Customers got access automatically once their deal reached the offer stage.</li><li>No passwords: they logged in with a magic link or a one-time code sent to their email.</li></ul></div><div class="cp" data-i="1" hidden><h4>Offers at a glance</h4><ul><li>Every offer side by side as soon as they logged in.</li><li>Charts and figures on their savings, independence and CO₂.</li><li>Downloadable product sheets.</li></ul></div><div class="cp" data-i="2" hidden><h4>Return on investment</h4><ul><li>ROI charts generated for each offer.</li><li>Investment against return, year by year.</li><li>A photo rendering of the finished PV system on their own house.</li></ul></div><div class="cp" data-i="3" hidden><h4>Signing with DocuSign</h4><ul><li>Customers generated and signed their own contract through DocuSign.</li><li>Or they downloaded the PDF and signed it by hand.</li></ul></div><div class="cp" data-i="4" hidden><h4>Sales notified</h4><ul><li>Sales was notified automatically the moment a contract was signed, and the quote in Salesforce updated.</li></ul></div>
+       <div class="out"><b>Outcomes</b><div class="chips"><span>More transparency</span><span>Shorter offer calls</span><span>Faster decisions</span></div></div>
+      </div>
+     </div>
+     <p class="note">Recorded on a test account. Contact details are blurred. Each clip plays through, then moves on to the next step.</p>
+    </div>
+    <div class="tags"><span>Customer experience</span><span>Self-service</span><span>Experience Cloud</span><span>DocuSign</span></div>
+   </article>
+
+   <article class="case wide" id="cs-flow" data-skills="tech">
     <h3>One screen flow for every new lead: 4x more leads per sales rep</h3>
     <div class="meta">Hometree, home services · Salesforce Specialist · 2018</div>
     <p>Reps logged each new lead in 15 steps across the lead, task, event and email, which took 15 to 25 minutes. I replaced that with one Lightning screen flow.</p>
@@ -474,6 +444,32 @@ footer{font-size:14px;color:var(--mute);padding:24px max(5vw,16px)}
      <p class="note">Recorded in a demo org for my talk at Czech Dreamin' 2019 in Prague. The email address is blurred.</p>
     </div>
     <div class="tags"><span>Lightning Flow</span><span>Sales process</span><span>Adoption</span><span>Conference talk</span></div>
+   </article>
+
+   <article class="case" id="cs-ht" data-skills="stakeholders">
+    <h3>Engineer recruiting app and a working Scrum intake</h3>
+    <div class="meta">Hometree, home services · Salesforce Specialist · 2017 to 2018</div>
+    <ol class="pipe sm" aria-label="Recruiting process">
+     <li><b>Applications in</b></li><li><b>Stored securely</b></li><li><b>Hiring stages tracked</b></li><li><b>Improved after go-live</b></li>
+    </ol>
+    <ul class="lean">
+     <li>Partnered with the COO, BI lead and Ops team lead to design how installation engineers were recruited at scale.</li>
+     <li>Owned the data architecture and deliverables, then the rollout and improvements after go-live.</li>
+     <li>Introduced Scrum and a stakeholder intake for every Salesforce request.</li>
+    </ul>
+    <div class="tags"><span>Exec stakeholders</span><span>Data architecture</span><span>Rollout</span><span>Scrum</span></div>
+   </article>
+
+   <article class="case" id="cs-se" data-skills="stakeholders rollout">
+    <h3>Sales Cloud rollout for a travel company</h3>
+    <div class="meta">Secret Escapes · Salesforce Administrator · 2015 to 2017</div>
+    <div class="bigstat"><div><b>200 → 750</b><span>users</span></div><div><b>7</b><span>territories</span></div><div><b>6</b><span>departments</span></div></div>
+    <ul class="lean">
+     <li>Rolled Sales Cloud out across every territory and department.</li>
+     <li>Trained the teams in each territory and wrote the documentation they worked from.</li>
+     <li>Rolled out a Trello ticketing system and standardised stakeholder meetings in the UK, then took that model to DACH, France, Italy, Spain, Benelux, the Nordics, the US and APAC.</li>
+    </ul>
+    <div class="tags"><span>Rollout and adoption</span><span>Training</span><span>Multi-country</span></div>
    </article>
   </div>
   <p class="note">Freelance clients are described by industry and country only, until each client agrees to be named.</p>
@@ -562,11 +558,10 @@ const xp=[
  {when:"Oct 2015 to Sep 2017",t:"Salesforce Administrator",co:"Secret Escapes · London",b:[["Rolled out Sales Cloud to 6 departments in 7 territories, growing from 200 to 750 users","cs-se"],"Visualforce pages, controllers and triggers; Adobe Sign and ETL integrations","Training and documentation for every territory"]}
 ];
 document.getElementById('xp').innerHTML=xp.map((x,n)=>`<div class="xp" id="xp-${n}"><div class="when">${x.when}</div><div><h3>${x.t}</h3><div class="co">${x.co}</div>${x.lede?`<p class="lede">${x.lede}</p>`:''}<ul>${x.b.map(i=>Array.isArray(i)?`<li>${i[0]}<a class="cs" href="#${i[1]}" data-cs="${i[1]}" title="See the case study" aria-label="See the case study"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 6.5v13" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></li>`:`<li>${i}</li>`).join('')}</ul></div></div>`).join('');
-let curT='lead';const sks=document.querySelectorAll('.skills button'),fn=document.getElementById('filtnote'),ctl=document.querySelector('.ctabs');
-const clearF=()=>{sks.forEach(b=>b.setAttribute('aria-pressed','false'));document.querySelectorAll('.case[data-skills]').forEach(a=>a.hidden=false);fn.hidden=true;ctl.classList.remove('off')};
-const ctab=t=>{curT=t;clearF();document.querySelectorAll('.ctabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));document.querySelectorAll('.cases[data-t]').forEach(c=>c.hidden=c.dataset.t!==t)};
-sks.forEach(b=>{const k=b.dataset.k,n=document.querySelectorAll(`.case[data-skills~="${k}"]`).length;b.insertAdjacentHTML('beforeend',`<b>${n}</b>`);b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>{if(b.getAttribute('aria-pressed')==='true'){ctab(curT);return}
-sks.forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));ctl.classList.add('off');document.querySelectorAll('.cases[data-t]').forEach(c=>c.hidden=false);document.querySelectorAll('.case[data-skills]').forEach(a=>a.hidden=!a.dataset.skills.split(' ').includes(k));fn.textContent=`Showing ${n} case studies from both tabs. Click the chip again, or a tab, to see them all.`;fn.hidden=false;const f=document.querySelector('.case[data-skills]:not([hidden])');if(f){f.classList.remove('flash');void f.offsetWidth;f.classList.add('flash')}})});document.querySelectorAll('.ctabs button').forEach(b=>b.addEventListener('click',()=>ctab(b.dataset.t)));document.addEventListener('click',e=>{const a=e.target.closest('a.cs');if(!a)return;const el=document.getElementById(a.dataset.cs);if(!el)return;e.preventDefault();ctab(el.closest('.cases').dataset.t);el.scrollIntoView({behavior:'smooth',block:'start'});history.replaceState(null,'','#'+el.id);el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')});
+const sks=document.querySelectorAll('.skills button'),fn=document.getElementById('filtnote'),allc=document.querySelectorAll('.case[data-skills]');
+const setF=k=>{let n=0;sks.forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===k?'true':'false'));allc.forEach(a=>{a.hidden=k!=='all'&&!a.dataset.skills.split(' ').includes(k);if(!a.hidden)n++});fn.hidden=k==='all';fn.textContent=`Showing ${n} of ${allc.length} case studies.`};
+sks.forEach(b=>{const k=b.dataset.k,n=k==='all'?allc.length:document.querySelectorAll(`.case[data-skills~="${k}"]`).length;b.insertAdjacentHTML('beforeend',`<b>${n}</b>`);b.addEventListener('click',()=>setF(b.getAttribute('aria-pressed')==='true'?'all':k))});
+document.addEventListener('click',e=>{const a=e.target.closest('a.cs');if(!a)return;const el=document.getElementById(a.dataset.cs);if(!el)return;e.preventDefault();if(el.hidden)setF('all');el.scrollIntoView({behavior:'smooth',block:'start'});history.replaceState(null,'','#'+el.id);el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')});
 
 const groups=[
  {h:"Architect",c:[["System Architect (credential)",2026],["Platform Identity and Access Management Architect",2026],["Platform Integration Architect",2024],["Platform Development Lifecycle and Deployment Architect",2023],["Application Architect (credential)",2020],["Platform Sharing and Visibility Architect",2020],["Platform Data Architect",2020]]},
